@@ -1,6 +1,6 @@
 # Dropdown
 
-Single-select dropdown (radio buttons or custom generator). For multi-select menus with a summary line, use [[Multi Dropdown|multi-dropdown]].
+Single-select dropdown (radio buttons or custom generator). For multi-select menus with a summary line, use [Multi Dropdown](multi-dropdown.md).
 
 Required fields:
 - `name`
@@ -37,4 +37,4 @@ Example (radio list):
 }
 ```
 
-Example GIF:
+Example GIF: https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/assets/widgets/dropdown/example.gif

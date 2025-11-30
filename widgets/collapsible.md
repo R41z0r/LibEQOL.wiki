@@ -17,4 +17,6 @@ Notes:
 - No `get`/`set` for values; it only controls visibility of grouped children.
 - Uses a stretch-style header with a plus/minus icon.
 
+Example GIF: https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/assets/widgets/collapsible/example.gif
+
 Example:

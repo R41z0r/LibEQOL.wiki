@@ -35,3 +35,5 @@ Example:
     },
 }
 ```
+
+Example GIF: https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/assets/widgets/multi-dropdown/example.gif
