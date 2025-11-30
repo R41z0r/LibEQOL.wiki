@@ -13,12 +13,14 @@ Required fields:
   - `colorDefault` – default color (same format)
 
 Options:
-- `values` or `generator` (same as plain dropdown)
+- `values` or `generator` (same as plain dropdown; selection value is always `text`, `value` fields are ignored)
 - `height` for scrollable menus
 - `hasOpacity = true` to allow alpha
 - `isEnabled(layoutName)` or `disabled(layoutName)`
 - `tooltip = "..."` to show a GameTooltip on hover
 - `isShown(layoutName)` or `hidden(layoutName)` to hide the row entirely (layout resizes)
+
+Note: if you need stored values that differ from the label, build the menu with a `generator`.
 
 
 Example:
@@ -42,4 +44,3 @@ Example:
 ```
 
 Example GIF:
-

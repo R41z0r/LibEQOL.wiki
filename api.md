@@ -1,9 +1,10 @@
 # API reference
 
 ## Core
-- `AddFrame(frame, callback, defaultPosition)` – registers a frame for Edit Mode. `callback(frame, layoutName, point, x, y)` runs on move/reset; positions are relative to `UIParent` and `relativePoint` equals `point`. `defaultPosition` defaults to `{ point = "CENTER", x = 0, y = 0 }` and may include `relativePoint` (treated the same as `point`).
+- `AddFrame(frame, callback, defaultPosition)` – registers a frame for Edit Mode. `callback(frame, layoutName, point, x, y)` runs on move/reset; anchors stay relative to the frame’s current parent (or its existing relative frame when nudging). `defaultPosition` defaults to `{ point = "CENTER", x = 0, y = 0 }` relative to the parent. Opt-in overlay/label toggle via `defaultPosition.enableOverlayToggle = true` (alias `overlayToggleEnabled = true`).
 - `GetFrameDefaultPosition(frame)` – returns the default position for a registered frame.
 - `SetFrameResetVisible(frame, showReset)` – hide or re-show the automatic "Reset Position" button.
+- `SetFrameOverlayToggleEnabled(frame, enabled)` – allow or hide the eye-button that toggles the selection label/overlay; default is disabled until you opt-in.
 - Reset behavior: the Reset button sets each setting to its `default` (and `colorDefault` for color-enabled rows) if provided; settings without a `default` are skipped.
 
 ## Settings dialog
@@ -18,9 +19,9 @@
   - `layout` callback receives `(layoutName, layoutIndex)`.
   - `layoutadded` receives `(addedLayoutIndex, activateNewLayout, isLayoutImported, layoutType)`; `activateNewLayout=true` means the new layout was activated immediately; `isLayoutImported=true` distinguishes imports from copy/new; `layoutType` is `Enum.EditModeLayoutType`.
   - `layoutdeleted` receives `(deletedLayoutIndex)`.
-  - `layoutrenamed` receives `(oldName, newName, layoutIndex)`.
+  - `layoutrenamed` receives `(oldName, newName, layoutIndex)` where `layoutIndex` matches `GetLayouts().layouts` (custom layouts; not UI indices).
   - `layoutduplicate` receives `(addedLayoutIndex, duplicateIndices, isLayoutImported, layoutType)` when the added layout matches existing ones (uses `C_EditMode.ConvertLayoutInfoToString`; indices are UI indices, i.e. offset by +2 relative to `GetLayouts().layouts`).
-  - `spec` receives `(currentSpecID)` (or nil if unavailable).
+  - `spec` receives `(specIndex)` from `GetSpecialization()` (or nil if unavailable).
 - `GetActiveLayoutName()` – returns the active Edit Mode layout.
 - `GetActiveLayoutIndex()` – returns the active layout index.
 - `IsInEditMode()` – returns `true` when Edit Mode is open.

@@ -10,12 +10,14 @@ Required fields:
 - `set(layoutName, value)`
 
 Options:
-- `values = { { text = "Option", value = "Key?", isRadio = true? }, ... }` (set `isRadio = true` for the normal radio style; if `value` is omitted, `text` is used as the value)
+- `values = { { text = "Option", isRadio = true? }, ... }` (selection value is always `text`; `value` fields are ignored)
 - `generator(owner, rootDescription, data)` for fully custom menus
 - `height` to force a scrollable menu
 - `isEnabled(layoutName)` or `disabled(layoutName)`
 - `isShown(layoutName)` or `hidden(layoutName)` to hide the row entirely (layout resizes)
 - `tooltip = "..."` to show a GameTooltip on hover
+
+Note: if you need a stored value that differs from the label, use a `generator` to build the menu yourself.
 
 
 Example (radio list):
@@ -36,4 +38,3 @@ Example (radio list):
 ```
 
 Example GIF:
-

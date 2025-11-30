@@ -62,5 +62,7 @@ end)
 - Edit Mode is blocked in combat; movement callbacks will not fire there.
 - Call `EditMode.internal:RefreshSettings()` after changing data that drives `isEnabled`/`disabled` logic for visible rows.
 - Call `EditMode.internal:RefreshSettingValues()` if you change other setting values inside a `set(...)` handler and want the visible rows to update immediately.
-- `AddFrame` callback signature: `callback(frame, layoutName, point, x, y)`; positions are relative to `UIParent` and `relativePoint` equals `point`.
+- `AddFrame` callback signature: `callback(frame, layoutName, point, x, y)`; anchors stay relative to the frame’s parent (or its existing relative frame when nudging).
+- Opt-in overlay toggle: pass `enableOverlayToggle = true` (or `overlayToggleEnabled = true`) in the `defaultPosition` table you give to `AddFrame`, or call `EditMode:SetFrameOverlayToggleEnabled(frame, true)` after registration.
+- See `examples/EditModeExamples.lua` for a working "Overlay Toggle" example frame.
 - Arrow keys nudge the selected frame (Shift for larger steps) while Edit Mode is active.
