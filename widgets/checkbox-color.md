@@ -35,4 +35,5 @@ Example:
 }
 ```
 
-Example GIF: https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/assets/widgets/checkbox-color/example.gif
+Example GIF:
+![Checkbox + Color example](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/assets/widgets/checkbox-color/example.gif)

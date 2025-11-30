@@ -37,4 +37,5 @@ Example (radio list):
 }
 ```
 
-Example GIF: https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/assets/widgets/dropdown/example.gif
+Example GIF:
+![Dropdown example](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/assets/widgets/dropdown/example.gif)

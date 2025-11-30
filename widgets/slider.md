@@ -36,6 +36,7 @@ Example:
 ```
 
 Example GIFs:
-- Slider: https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/assets/widgets/slider/example.gif
-- Slider with input: https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/assets/widgets/slider/example_input.gif
-
+- Slider:
+  ![Slider example](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/assets/widgets/slider/example.gif)
+- Slider with input:
+  ![Slider input example](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/assets/widgets/slider/example_input.gif)
