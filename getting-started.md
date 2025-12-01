@@ -64,5 +64,7 @@ end)
 - Call `EditMode.internal:RefreshSettingValues()` if you change other setting values inside a `set(...)` handler and want the visible rows to update immediately.
 - `AddFrame` callback signature: `callback(frame, layoutName, point, x, y)`; anchors stay relative to the frame’s parent (or its existing relative frame when nudging).
 - Opt-in overlay toggle: pass `enableOverlayToggle = true` (or `overlayToggleEnabled = true`) in the `defaultPosition` table you give to `AddFrame`, or call `EditMode:SetFrameOverlayToggleEnabled(frame, true)` after registration.
+- Control drag/nudge: set `allowDrag`/`dragEnabled` in the `defaultPosition` table (boolean or `function(layoutName, layoutIndex)`), or call `EditMode:SetFrameDragEnabled(frame, value)` later.
+- Exclusive collapsibles: set `collapseExclusive = true` (or `exclusiveCollapse = true`) on the `defaultPosition` table, or call `EditMode:SetFrameCollapseExclusive(frame, true)` so expanding one collapsible collapses the others.
 - See `examples/EditModeExamples.lua` for a working "Overlay Toggle" example frame. GIF: https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/assets/widgets/frames/example-hideoverlay.gif
 - Arrow keys nudge the selected frame (Shift for larger steps) while Edit Mode is active.
