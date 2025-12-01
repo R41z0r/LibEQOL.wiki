@@ -1,5 +1,3 @@
-# LibEQOL Docs
-
 - [Home](Home)
 - [Getting started](getting-started)
 - [API](api)
@@ -14,5 +12,5 @@
   - [Multi Dropdown](widgets/multi-dropdown)
   - [Slider](widgets/slider)
 - Examples
-  - [EditModeExamples.lua](EditModeExamples.lua)
-  - [Overlay toggle + drag predicate + collapse-exclusive](overlay-toggle-example)
+  - [EditModeExamples.lua](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/EditModeExamples.lua)
+  - [Overlay toggle + drag predicate + collapse-exclusive](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/overlay-toggle-example.lua)
