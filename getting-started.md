@@ -63,8 +63,9 @@ end)
 - Call `EditMode.internal:RefreshSettings()` after changing data that drives `isEnabled`/`disabled` logic for visible rows.
 - Call `EditMode.internal:RefreshSettingValues()` if you change other setting values inside a `set(...)` handler and want the visible rows to update immediately.
 - `AddFrame` callback signature: `callback(frame, layoutName, point, x, y)`; anchors stay relative to the frame’s parent (or its existing relative frame when nudging).
-- Opt-in overlay toggle: pass `enableOverlayToggle = true` (or `overlayToggleEnabled = true`) in the `defaultPosition` table you give to `AddFrame`, or call `EditMode:SetFrameOverlayToggleEnabled(frame, true)` after registration.
-- Control drag/nudge: set `allowDrag`/`dragEnabled` in the `defaultPosition` table (boolean or `function(layoutName, layoutIndex)`), or call `EditMode:SetFrameDragEnabled(frame, value)` later.
-- Exclusive collapsibles: set `collapseExclusive = true` (or `exclusiveCollapse = true`) on the `defaultPosition` table, or call `EditMode:SetFrameCollapseExclusive(frame, true)` so expanding one collapsible collapses the others.
-- See `examples/EditModeExamples.lua` for a working "Overlay Toggle" example frame. GIF: https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/assets/widgets/frames/example-hideoverlay.gif
+- Per-frame flags (set on the `defaultPosition` table passed to `AddFrame`, or via the setter APIs later):
+  - Overlay toggle: `enableOverlayToggle = true` (alias `overlayToggleEnabled = true`) or `EditMode:SetFrameOverlayToggleEnabled(frame, true)`.
+  - Drag/nudge: `allowDrag`/`dragEnabled` = boolean or `function(layoutName, layoutIndex)`, or `EditMode:SetFrameDragEnabled(frame, value)`.
+  - Exclusive collapsibles: `collapseExclusive = true` (alias `exclusiveCollapse = true`), or `EditMode:SetFrameCollapseExclusive(frame, true)`.
+- See `examples/EditModeExamples.lua` (https://raw.githubusercontent.com/R41z0r/LibEQOL/main/examples/EditModeExamples.lua) or `docs/overlay-toggle-example.lua` for working examples (overlay toggle, drag predicate, collapse-exclusive). GIF: https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/assets/widgets/frames/example-hideoverlay.gif
 - Arrow keys nudge the selected frame (Shift for larger steps) while Edit Mode is active.
