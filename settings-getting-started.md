@@ -5,7 +5,7 @@ Minimal flow to add a Settings category with a few rows.
 ## 1) Load the library
 ```lua
 local SettingsLib = LibStub("LibEQOLSettingsMode-1.0")
-SettingsLib:SetVariablePrefix("MyAddon_") -- optional: prefix for saved variables
+SettingsLib:SetVariablePrefix("MyAddon_") -- required: set before creating controls (unique per addon)
 SettingsLib:SetNewTagResolver(function(idOrVar)
     return MyAddonNewFlags[idOrVar] == true
 end)

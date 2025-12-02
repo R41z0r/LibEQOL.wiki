@@ -4,12 +4,13 @@ API surface for `LibEQOLSettingsMode-1.0`. All controls accept:
 - `parent` / `parentCheck` – gate visibility/enabling off another initializer or predicate.
 - `searchtags` – improves Settings search.
 - `notify` – call `Settings.NotifyUpdate(tag)` when the value changes. If `notify = true`, the setting’s variable is used; otherwise pass a custom tag. You can also call `SettingsLib:AttachNotify(settingOrInitializer, tag)` manually.
+  - Tags are auto-prefixed with your current prefix when missing.
 
 ## Categories
-- `CreateRootCategory(name, sort?)` – registers the top-level AddOn category. Defaults to alphabetical sort.
-- `CreateCategory(parentCategory, name, sort?)` – registers a subcategory under `parentCategory` (or the root if omitted).
-- `SetVariablePrefix(prefix)` – prefix used when proxy settings are registered (defaults to `LibEQOLSettings_...`).
-- `SetNewTagResolver(function(idOrVar) -> bool)` – decide whether to show the “New” badge on categories/controls (receives category ID or setting variable).
+- `CreateRootCategory(name, sort?, newTagID?)` – registers the top-level AddOn category. Defaults to alphabetical sort. `newTagID` is passed to your `SetNewTagResolver` as the second argument.
+- `CreateCategory(parentCategory, name, sort?, newTagID?)` – registers a subcategory under `parentCategory` (or the root if omitted). `newTagID` is passed to your resolver.
+- `SetVariablePrefix(prefix)` – prefix used when proxy settings are registered (defaults to `LibEQOLSettings_...`; set a unique one per addon before creating controls).
+- `SetNewTagResolver(function(idOrVar, tag?) -> bool)` – decide whether to show the “New” badge on categories/controls (receives category ID or setting variable; for categories also the optional `newTagID` you passed in).
 
 ## Core controls
 
@@ -24,6 +25,7 @@ SettingsLib:CreateCheckbox(cat, {
     set = function(value) MyDB.showTitle = value end,
     desc = "Toggle the title text.",
     notify = "EQOL_ShowTitleChanged",
+    prefix = "MyAddon_", -- optional per-control override (else uses SetVariablePrefix)
 })
 ```
 
