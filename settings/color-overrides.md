@@ -1,0 +1,32 @@
+# Color Overrides panel
+
+Displays a list of color pickers with optional defaults and reset support. Uses the `LibEQOL_ColorOverridesPanelNoHead` template.
+
+Required:
+- `entries` – array of `{ key, name?, desc? }`.
+- `getColor(entry)` → `{ r, g, b, a? }` for the entry key.
+- `setColor(entry, color)` to persist.
+
+Options:
+- `getDefaultColor(entry)` to provide a reset target.
+- `parentCheck`/`parent` to gate visibility or enabling.
+
+Example:
+```lua
+local colors = {
+    BACKGROUND = { r = 0.1, g = 0.1, b = 0.1 },
+    BORDER = { r = 0.8, g = 0.8, b = 0.8 },
+}
+
+SettingsLib:CreateColorOverrides(category, {
+    entries = {
+        { key = "BACKGROUND", name = "Background" },
+        { key = "BORDER", name = "Border" },
+    },
+    getColor = function(entry) return colors[entry.key] end,
+    setColor = function(entry, color) colors[entry.key] = color end,
+    getDefaultColor = function(entry)
+        return entry.key == "BACKGROUND" and { r = 0, g = 0, b = 0 } or nil
+    end,
+})
+```

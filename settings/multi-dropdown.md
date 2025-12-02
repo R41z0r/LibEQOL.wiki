@@ -1,0 +1,33 @@
+# Multi Dropdown (Settings)
+
+Checkbox-style dropdown with a summary line underneath. Uses the `LibEQOL_MultiDropdownTemplate` mixin.
+
+Required:
+- `key`, `name`
+- One of `values`/`options` (array or key/value map)
+- Selection access via `getSelection|get` (map or array) **or** `isSelected`/`setSelected` callbacks.
+
+Options:
+- `optionfunc()` to return the values list dynamically.
+- `setSelection(selectionMapOrArray)` if you want to receive the whole selection at once.
+- `summary(selectionMap, selectedLabels)` to override the summary text.
+- `hideSummary = true` to remove the summary line.
+- Standard fields: `searchtags`, `parent`, `parentCheck`.
+
+Example:
+```lua
+SettingsLib:CreateMultiDropdown(category, {
+    key = "Roles",
+    name = "Roles",
+    values = {
+        { text = "Tank", value = "TANK" },
+        { text = "Healer", value = "HEALER" },
+        { text = "DPS", value = "DPS" },
+    },
+    getSelection = function() return MyDB.roles end, -- map or array
+    setSelection = function(selection) MyDB.roles = selection end,
+    summary = function(selectionMap, labels)
+        return #labels == 3 and "All roles" or table.concat(labels, ", ")
+    end,
+})
+```

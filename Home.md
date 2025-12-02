@@ -1,9 +1,14 @@
 # LibEQOL Docs
 
-Quality-of-life library for WoW. Current module: `LibEQOLEditMode` helper (selection overlays, dialogs, widgets). Planned: `LibEQOLSettingsMode` using the same core stack. The umbrella loader (`LibEQOL.lua`) surfaces sublibs on `_G.LibEQOL`.
+LibEQOL ships two helper modules:
+- **LibEQOLEditMode-1.0** – selection overlays, dialog widgets, and helpers for the Edit Mode settings frame.
+- **LibEQOLSettingsMode-1.0** – helpers for the Blizzard Settings UI (categories, controls, sound dropdown, multi-select, color overrides).
 
-- [API](api)
+The umbrella loader (`LibEQOL.lua`) surfaces sublibs on `_G.LibEQOL`. Load `LibStub` before the library when embedding.
+
+## Edit Mode
 - [Getting started](getting-started)
+- [API](api)
 - Widgets
   - [Checkbox](widgets/checkbox.md)
   - [Checkbox + Color](widgets/checkbox-color.md)
@@ -18,4 +23,12 @@ Quality-of-life library for WoW. Current module: `LibEQOLEditMode` helper (selec
   - [EditModeExamples.lua](https://github.com/R41z0r/LibEQOLWiki/wiki/EditModeExamples.lua)
   - [Overlay toggle + drag predicate + collapse-exclusive](overlay-toggle-example.lua)
 
-Tips: load `LibStub` before the library when embedding; Edit Mode is blocked in combat.
+## Settings Mode
+- [Overview](settings/overview.md)
+- [Getting started](settings/getting-started.md)
+- [Controls](settings/controls.md)
+- Widgets
+  - [Multi Dropdown](settings/multi-dropdown.md)
+  - [Sound Dropdown](settings/sound-dropdown.md)
+  - [Color Overrides](settings/color-overrides.md)
+- [Examples](settings/examples.md)

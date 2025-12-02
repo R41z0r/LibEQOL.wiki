@@ -1,4 +1,4 @@
-# Getting started
+# Getting started (Edit Mode)
 
 A minimal path to embed and use the `LibEQOLEditMode` sublib from `LibEQOL`.
 

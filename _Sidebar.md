@@ -1,16 +1,26 @@
 - [Home](Home)
-- [Getting started](getting-started)
-- [API](api)
-- Widgets
-  - [Checkbox](widgets/checkbox)
-  - [Checkbox + Color](widgets/checkbox-color)
-  - [Collapsible](widgets/collapsible)
-  - [Color](widgets/color)
-  - [Divider](widgets/divider)
-  - [Dropdown](widgets/dropdown)
-  - [Dropdown + Color](widgets/dropdown-color)
-  - [Multi Dropdown](widgets/multi-dropdown)
-  - [Slider](widgets/slider)
-- Examples
-  - [EditModeExamples.lua](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/EditModeExamples.lua)
-  - [Overlay toggle + drag predicate + collapse-exclusive](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/overlay-toggle-example.lua)
+- Edit Mode
+  - [Getting started](getting-started)
+  - [API](api)
+  - Widgets
+    - [Checkbox](widgets/checkbox)
+    - [Checkbox + Color](widgets/checkbox-color)
+    - [Collapsible](widgets/collapsible)
+    - [Color](widgets/color)
+    - [Divider](widgets/divider)
+    - [Dropdown](widgets/dropdown)
+    - [Dropdown + Color](widgets/dropdown-color)
+    - [Multi Dropdown](widgets/multi-dropdown)
+    - [Slider](widgets/slider)
+  - Examples
+    - [EditModeExamples.lua](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/EditModeExamples.lua)
+    - [Overlay toggle + drag predicate + collapse-exclusive](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/overlay-toggle-example.lua)
+- Settings Mode
+  - [Overview](settings/overview)
+  - [Getting started](settings/getting-started)
+  - [Controls](settings/controls)
+  - Widgets
+    - [Multi Dropdown](settings/multi-dropdown)
+    - [Sound Dropdown](settings/sound-dropdown)
+    - [Color Overrides](settings/color-overrides)
+  - [Examples](settings/examples)

@@ -1,0 +1,78 @@
+# Settings Mode examples
+
+## Compact setup
+```lua
+local SettingsLib = LibStub("LibEQOLSettingsMode-1.0")
+SettingsLib:SetVariablePrefix("MyAddon_")
+
+local cat = SettingsLib:CreateRootCategory("My AddOn")
+
+-- Checkbox
+SettingsLib:CreateCheckbox(cat, {
+    key = "Enabled",
+    name = "Enable features",
+    default = true,
+    get = function() return MyDB.enabled end,
+    set = function(value) MyDB.enabled = value end,
+})
+
+-- Slider
+SettingsLib:CreateSlider(cat, {
+    key = "Opacity",
+    name = "Opacity",
+    min = 0.1,
+    max = 1,
+    step = 0.05,
+    default = 1,
+    get = function() return MyDB.opacity end,
+    set = function(value) MyDB.opacity = value end,
+    formatter = function(value) return string.format("%d%%", value * 100) end,
+})
+
+-- Multi dropdown
+SettingsLib:CreateMultiDropdown(cat, {
+    key = "Roles",
+    name = "Roles",
+    values = { { text = "Tank", value = "TANK" }, { text = "Healer", value = "HEALER" }, { text = "DPS", value = "DPS" }, },
+    getSelection = function() return MyDB.roles end,
+    setSelection = function(selection) MyDB.roles = selection end,
+})
+
+-- Sound dropdown
+SettingsLib:CreateSoundDropdown(cat, {
+    key = "Sound",
+    name = "Alert sound",
+    values = { "ReadyCheck", "RaidWarning", 567482 },
+    get = function() return MyDB.sound end,
+    set = function(value) MyDB.sound = value end,
+    playbackChannel = "Master",
+})
+
+-- Extra button
+SettingsLib:CreateButton(cat, {
+    text = "Open advanced options",
+    click = function() Settings.OpenToCategory("AnotherCategory") end,
+})
+```
+
+## Dynamic options
+```lua
+SettingsLib:CreateDropdown(cat, {
+    key = "Profile",
+    name = "Profile",
+    default = "Default",
+    optionfunc = function()
+        local list = {}
+        for _, profile in ipairs(MyDB.profiles) do
+            list[profile.key] = profile.name
+        end
+        return list
+    end,
+    get = function() return MyDB.activeProfile end,
+    set = function(value) MyDB.activeProfile = value end,
+})
+```
+
+See also the raw example files shipped with the repo:
+- `examples/EditModeExamples.lua` in the main repo (Edit Mode widgets).
+- `docs/overlay-toggle-example.lua` in this wiki for Edit Mode toggles.
