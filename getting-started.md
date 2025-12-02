@@ -1,5 +1,7 @@
 # Getting started (Edit Mode)
 
+Looking for the Blizzard Settings UI helper? See [Settings Mode → Getting started](settings-getting-started).
+
 A minimal path to embed and use the `LibEQOLEditMode` sublib from `LibEQOL`.
 
 ## Install / embed

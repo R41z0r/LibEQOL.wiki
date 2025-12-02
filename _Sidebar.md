@@ -20,7 +20,12 @@
   - [Getting started](settings-getting-started)
   - [Controls](settings-controls)
   - Widgets
+    - [Checkbox](settings-checkbox)
+    - [Dropdown](settings-dropdown)
+    - [Slider](settings-slider)
     - [Multi Dropdown](settings-multi-dropdown)
     - [Sound Dropdown](settings-sound-dropdown)
     - [Color Overrides](settings-color-overrides)
+    - [Button / Text / Header](settings-button)
+    - [Keybind](settings-keybind)
   - [Examples](settings-examples)

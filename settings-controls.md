@@ -14,6 +14,7 @@ API surface for `LibEQOLSettingsMode-1.0`. All controls accept:
 ## Core controls
 
 ### Checkbox
+[Docs: Settings Checkbox](settings-checkbox)
 ```lua
 SettingsLib:CreateCheckbox(cat, {
     key = "ShowTitle",
@@ -27,6 +28,7 @@ SettingsLib:CreateCheckbox(cat, {
 ```
 
 ### Slider
+[Docs: Settings Slider](settings-slider)
 ```lua
 SettingsLib:CreateSlider(cat, {
     key = "Scale",
@@ -40,6 +42,7 @@ SettingsLib:CreateSlider(cat, {
 ```
 
 ### Dropdown
+[Docs: Settings Dropdown](settings-dropdown)
 ```lua
 SettingsLib:CreateDropdown(cat, {
     key = "Profile",
@@ -63,10 +66,10 @@ Single-select with preview. See [Settings Sound Dropdown](settings-sound-dropdow
 List of swatches with reset/default support. See [Settings Color Overrides](settings-color-overrides).
 
 ## Utility controls
-- `CreateHeader(cat, text)`
-- `CreateText(cat, text)` – hint line with small text styling.
-- `CreateButton(cat, { text, func|click, desc?, searchtags? })` – uses the Settings button template.
-- `CreateKeybind(cat, { bindingIndex, key?, name?, desc?, searchtags? })`
+- `CreateHeader(cat, text)` – see [Button / Text / Header](settings-button).
+- `CreateText(cat, text)` – hint line with small text styling (see [Button / Text / Header](settings-button)).
+- `CreateButton(cat, { text, func|click, desc?, searchtags? })` – uses the Settings button template (see [Button / Text / Header](settings-button)).
+- `CreateKeybind(cat, { bindingIndex, key?, name?, desc?, searchtags? })` – see [Keybind](settings-keybind).
 
 ## Notes
 - `values` tables can be arrays (`{ { text = "...", value = "Key" }, ... }`) or key/value maps (`{ VALUE = "Label", ... }`); plain strings/numbers are accepted.
