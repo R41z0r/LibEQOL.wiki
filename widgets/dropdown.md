@@ -1,6 +1,6 @@
 # Dropdown
 
-Single-select dropdown (radio buttons or custom generator). For multi-select menus with a summary line, use [Multi Dropdown](multi-dropdown.md).
+Single-select dropdown (radio buttons or custom generator). For multi-select menus with a summary line, use [Multi Dropdown](multi-dropdown).
 
 Required fields:
 - `name`

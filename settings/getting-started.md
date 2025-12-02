@@ -75,4 +75,4 @@ SettingsLib:CreateSoundDropdown(rootCategory, {
 - Add search tags with `searchtags = { "combat", "alert" }`.
 - Use `desc` to show hover tooltip text on controls.
 
-Next: see [Controls](controls.md) for the full surface area and [Examples](examples.md) for a fuller setup.
+Next: see [Controls](controls) for the full surface area and [Examples](examples) for a fuller setup.
