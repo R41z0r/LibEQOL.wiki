@@ -7,4 +7,4 @@ Helpers for the Blizzard Settings UI. `LibEQOLSettingsMode-1.0` registers catego
 - **Highlights:** category/subcategory registration, proxy settings with a prefix, built-in widgets (checkbox, slider, dropdown, multi dropdown, sound dropdown, color overrides panel, buttons, keybinds), search tags, parent gating, and optional "New" badges via a resolver.
 - **Entry point:** `local SettingsLib = LibStub("LibEQOLSettingsMode-1.0")` (also exposed via `LibEQOL.SettingsMode` if the umbrella is loaded).
 
-See [Getting started](getting-started) for a minimal flow and [Controls](controls) for full signatures. Widget-specific details live under the Settings Mode section in the sidebar.
+See [Getting started](settings-getting-started) for a minimal flow and [Controls](settings-controls) for full signatures. Widget-specific details live under the Settings Mode section in the sidebar.

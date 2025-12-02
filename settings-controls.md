@@ -12,9 +12,9 @@ API surface for `LibEQOLSettingsMode-1.0`. All controls accept `parent`/`parentC
 - `CreateCheckbox(cat, { key, name, default, get, set, desc?, searchtags? })`
 - `CreateSlider(cat, { key, name, default, min, max, step, formatter?, get, set, desc?, searchtags? })`
 - `CreateDropdown(cat, { key, name, default, values|optionfunc, varType?, get, set, desc?, searchtags? })`
-- `CreateMultiDropdown(cat, { key, name, values|optionfunc, isSelected?, setSelected?, getSelection|get?, setSelection|set?, summary?, hideSummary?, searchtags? })`
-- `CreateSoundDropdown(cat, { key, name, values|options|optionfunc, get, set, callback?, soundResolver?, previewSoundFunc?, playbackChannel?, getPlaybackChannel?, placeholderText?, previewTooltip?, menuHeight?, frameWidth?, frameHeight?, parentCheck? })`
-- `CreateColorOverrides(cat, { entries, getColor, setColor, getDefaultColor?, parentCheck? })` – renders a list of swatches with reset/default support.
+- `CreateMultiDropdown(cat, { key, name, values|optionfunc, isSelected?, setSelected?, getSelection|get?, setSelection|set?, summary?, hideSummary?, searchtags? })` – see [Settings Multi Dropdown](settings-multi-dropdown).
+- `CreateSoundDropdown(cat, { key, name, values|options|optionfunc, get, set, callback?, soundResolver?, previewSoundFunc?, playbackChannel?, getPlaybackChannel?, placeholderText?, previewTooltip?, menuHeight?, frameWidth?, frameHeight?, parentCheck? })` – see [Settings Sound Dropdown](settings-sound-dropdown).
+- `CreateColorOverrides(cat, { entries, getColor, setColor, getDefaultColor?, parentCheck? })` – renders a list of swatches with reset/default support (see [Settings Color Overrides](settings-color-overrides)).
 
 ## Utility controls
 - `CreateHeader(cat, text)`
