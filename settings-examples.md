@@ -73,6 +73,37 @@ SettingsLib:CreateDropdown(cat, {
 })
 ```
 
+## Keybind row
+```lua
+SettingsLib:CreateKeybind(cat, {
+    bindingIndex = GetBindingIndex("MYADDON_ACTION"), -- or a direct index
+    searchtags = { "key", "hotkey" },
+})
+```
+
+## Notify downstream listeners
+Trigger `Settings.NotifyUpdate` when a control changes. Set `notify = true` to reuse the setting’s variable, or pass a custom tag.
+```lua
+local checkbox, setting = SettingsLib:CreateCheckbox(cat, {
+    key = "UseAdvanced",
+    name = "Use advanced mode",
+    default = false,
+    get = function() return MyDB.useAdvanced end,
+    set = function(val) MyDB.useAdvanced = val end,
+    notify = "MyAddon_UseAdvancedChanged",
+})
+-- Or later:
+SettingsLib:AttachNotify(setting, "MyAddon_UseAdvancedChanged")
+```
+
+## “New” badges
+```lua
+SettingsLib:SetNewTagResolver(function(idOrVar)
+    return MyAddonNewFlags[idOrVar] == true
+end)
+```
+Pass the setting variable (or category ID) into your flag table to light up the badge.
+
 See also the raw example files shipped with the repo:
 - `examples/EditModeExamples.lua` in the main repo (Edit Mode widgets).
 - `docs/overlay-toggle-example.lua` in this wiki for Edit Mode toggles.

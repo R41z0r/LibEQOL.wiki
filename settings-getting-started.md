@@ -9,6 +9,8 @@ SettingsLib:SetVariablePrefix("MyAddon_") -- optional: prefix for saved variable
 SettingsLib:SetNewTagResolver(function(idOrVar)
     return MyAddonNewFlags[idOrVar] == true
 end)
+-- optional: mark downstream listeners when a setting changes
+-- SettingsLib:AttachNotify(settingOrInitializer, "MyTag")
 ```
 
 ## 2) Create a category

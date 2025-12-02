@@ -1,20 +1,66 @@
 # Controls
 
-API surface for `LibEQOLSettingsMode-1.0`. All controls accept `parent`/`parentCheck` to gate visibility/enabling and `searchtags` to improve Settings search.
+API surface for `LibEQOLSettingsMode-1.0`. All controls accept:
+- `parent` / `parentCheck` – gate visibility/enabling off another initializer or predicate.
+- `searchtags` – improves Settings search.
+- `notify` – call `Settings.NotifyUpdate(tag)` when the value changes. If `notify = true`, the setting’s variable is used; otherwise pass a custom tag. You can also call `SettingsLib:AttachNotify(settingOrInitializer, tag)` manually.
 
 ## Categories
 - `CreateRootCategory(name, sort?)` – registers the top-level AddOn category. Defaults to alphabetical sort.
 - `CreateCategory(parentCategory, name, sort?)` – registers a subcategory under `parentCategory` (or the root if omitted).
 - `SetVariablePrefix(prefix)` – prefix used when proxy settings are registered (defaults to `LibEQOLSettings_...`).
-- `SetNewTagResolver(function(idOrVar) -> bool)` – decide whether to show the “New” badge on categories/controls.
+- `SetNewTagResolver(function(idOrVar) -> bool)` – decide whether to show the “New” badge on categories/controls (receives category ID or setting variable).
 
 ## Core controls
-- `CreateCheckbox(cat, { key, name, default, get, set, desc?, searchtags? })`
-- `CreateSlider(cat, { key, name, default, min, max, step, formatter?, get, set, desc?, searchtags? })`
-- `CreateDropdown(cat, { key, name, default, values|optionfunc, varType?, get, set, desc?, searchtags? })`
-- `CreateMultiDropdown(cat, { key, name, values|optionfunc, isSelected?, setSelected?, getSelection|get?, setSelection|set?, summary?, hideSummary?, searchtags? })` – see [Settings Multi Dropdown](settings-multi-dropdown).
-- `CreateSoundDropdown(cat, { key, name, values|options|optionfunc, get, set, callback?, soundResolver?, previewSoundFunc?, playbackChannel?, getPlaybackChannel?, placeholderText?, previewTooltip?, menuHeight?, frameWidth?, frameHeight?, parentCheck? })` – see [Settings Sound Dropdown](settings-sound-dropdown).
-- `CreateColorOverrides(cat, { entries, getColor, setColor, getDefaultColor?, parentCheck? })` – renders a list of swatches with reset/default support (see [Settings Color Overrides](settings-color-overrides)).
+
+### Checkbox
+```lua
+SettingsLib:CreateCheckbox(cat, {
+    key = "ShowTitle",
+    name = "Show title",
+    default = true,
+    get = function() return MyDB.showTitle end,
+    set = function(value) MyDB.showTitle = value end,
+    desc = "Toggle the title text.",
+    notify = "EQOL_ShowTitleChanged",
+})
+```
+
+### Slider
+```lua
+SettingsLib:CreateSlider(cat, {
+    key = "Scale",
+    name = "Scale",
+    min = 0.5, max = 2, step = 0.05,
+    default = 1,
+    get = function() return MyDB.scale end,
+    set = function(value) MyDB.scale = value end,
+    formatter = function(value) return string.format("%.2fx", value) end,
+})
+```
+
+### Dropdown
+```lua
+SettingsLib:CreateDropdown(cat, {
+    key = "Profile",
+    name = "Profile",
+    default = "Default",
+    optionfunc = function()
+        return { Default = "Default", Raid = "Raid", Solo = "Solo" }
+    end,
+    get = function() return MyDB.profile end,
+    set = function(value) MyDB.profile = value end,
+})
+```
+
+### Multi Dropdown
+Checkbox menu with summary text. See [Settings Multi Dropdown](settings-multi-dropdown) for full notes.
+
+### Sound Dropdown
+Single-select with preview. See [Settings Sound Dropdown](settings-sound-dropdown) for full notes.
+
+### Color Overrides
+List of swatches with reset/default support. See [Settings Color Overrides](settings-color-overrides).
 
 ## Utility controls
 - `CreateHeader(cat, text)`
@@ -22,9 +68,9 @@ API surface for `LibEQOLSettingsMode-1.0`. All controls accept `parent`/`parentC
 - `CreateButton(cat, { text, func|click, desc?, searchtags? })` – uses the Settings button template.
 - `CreateKeybind(cat, { bindingIndex, key?, name?, desc?, searchtags? })`
 
-Notes:
+## Notes
 - `values` tables can be arrays (`{ { text = "...", value = "Key" }, ... }`) or key/value maps (`{ VALUE = "Label", ... }`); plain strings/numbers are accepted.
 - `optionfunc` may return the values table dynamically.
 - `varType` defaults based on the `default` type (number/boolean/string).
-- For sliders, `formatter(value)` can return text for the right-hand label.
-- Multi dropdown and sound dropdown have dedicated pages under Settings Mode → Widgets.
+- Sliders support `formatter(value)` for the right-hand label.
+- To trigger downstream updates, set `notify` on the control data or call `SettingsLib:AttachNotify(settingOrInitializer, "YourTag")`.
