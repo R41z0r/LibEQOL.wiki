@@ -19,14 +19,15 @@
 ## Callbacks
 - `RegisterCallback(event, callback)` – `event` is `"enter"`, `"exit"`, `"layout"`, `"layoutadded"`, `"layoutdeleted"`, `"layoutrenamed"`, `"layoutduplicate"`, or `"spec"`.
   - `layout` callback receives `(layoutName, layoutIndex)`.
-  - `layoutadded` receives `(addedLayoutIndex, activateNewLayout, isLayoutImported, layoutType)`; `activateNewLayout=true` means the new layout was activated immediately; `isLayoutImported=true` distinguishes imports from copy/new; `layoutType` is `Enum.EditModeLayoutType`.
-  - `layoutdeleted` receives `(deletedLayoutIndex)`.
+  - `layoutadded` receives `(addedLayoutIndex, activateNewLayout, isLayoutImported, layoutType, layoutName)`; `activateNewLayout=true` means the new layout was activated immediately; `isLayoutImported=true` distinguishes imports from copy/new; `layoutType` is `Enum.EditModeLayoutType`.
+  - `layoutdeleted` receives `(deletedLayoutIndex, deletedLayoutName)`; the name is pulled from the cached snapshot before refreshing layouts from the API.
   - `layoutrenamed` receives `(oldName, newName, layoutIndex)` where `layoutIndex` matches `GetLayouts().layouts` (custom layouts; not UI indices).
-  - `layoutduplicate` receives `(addedLayoutIndex, duplicateIndices, isLayoutImported, layoutType)` when the added layout matches existing ones (uses `C_EditMode.ConvertLayoutInfoToString`; indices are UI indices, i.e. offset by +2 relative to `GetLayouts().layouts`).
+  - `layoutduplicate` receives `(addedLayoutIndex, duplicateIndices, isLayoutImported, layoutType, layoutName)` when the added layout matches existing ones (uses `C_EditMode.ConvertLayoutInfoToString`; indices are UI indices, i.e. offset by +2 relative to `GetLayouts().layouts`; the name is the new layout’s name once, not per duplicate).
   - `spec` receives `(specIndex)` from `GetSpecialization()` (or nil if unavailable).
 - `GetActiveLayoutName()` – returns the active Edit Mode layout.
 - `GetActiveLayoutIndex()` – returns the active layout index.
 - `IsInEditMode()` – returns `true` when Edit Mode is open.
+- `GetLayouts()` – returns an array of `{ index, name }` for UI indices (1/2 use `LAYOUT_STYLE_MODERN` / `LAYOUT_STYLE_CLASSIC` when available).
 
 ## SettingType values
 Available via `EditMode.SettingType`:
