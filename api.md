@@ -27,7 +27,7 @@
 - `GetActiveLayoutName()` – returns the active Edit Mode layout.
 - `GetActiveLayoutIndex()` – returns the active layout index.
 - `IsInEditMode()` – returns `true` when Edit Mode is open.
-- `GetLayouts()` – returns an array of `{ index, name, layoutType }` for UI indices (1/2 use `LAYOUT_STYLE_MODERN` / `LAYOUT_STYLE_CLASSIC` and `Enum.EditModeLayoutType.Modern` / `Enum.EditModeLayoutType.Classic` when available).
+- `GetLayouts()` – returns an array of `{ index, name, layoutType, isActive }` for UI indices (1/2 use `LAYOUT_STYLE_MODERN` / `LAYOUT_STYLE_CLASSIC` and `Enum.EditModeLayoutType.Modern` / `Enum.EditModeLayoutType.Classic` when available). `isActive` is `1` for the active layout, else `0`.
 
 ## SettingType values
 Available via `EditMode.SettingType`:
