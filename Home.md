@@ -5,6 +5,7 @@ LibEQOL ships two helper modules:
 - **LibEQOLSettingsMode-1.0** – helpers for the Blizzard Settings UI (categories, controls, sound dropdown, multi-select, color overrides).
 
 The umbrella loader (`LibEQOL.lua`) surfaces sublibs on `_G.LibEQOL`. Load `LibStub` before the library when embedding.
+Download: [CurseForge](https://www.curseforge.com/wow/addons/libeqol)
 
 ## Edit Mode
 - [Getting started](getting-started)

@@ -15,6 +15,7 @@ Required fields:
 Options:
 - `values` or `generator` (same as plain dropdown; selection value is always `text`, `value` fields are ignored)
 - `height` for scrollable menus
+- `useOldStyle = true` to use the classic `WowStyle1DropdownTemplate` button style
 - `hasOpacity = true` to allow alpha
 - `isEnabled(layoutName)` or `disabled(layoutName)`
 - `tooltip = "..."` to show a GameTooltip on hover

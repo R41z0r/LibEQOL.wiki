@@ -13,6 +13,7 @@ Options:
 - `values = { { text = "Option", isRadio = true? }, ... }` (selection value is always `text`; `value` fields are ignored)
 - `generator(owner, rootDescription, data)` for fully custom menus
 - `height` to force a scrollable menu
+- `useOldStyle = true` to use the classic `WowStyle1DropdownTemplate` instead of the modern Settings dropdown
 - `isEnabled(layoutName)` or `disabled(layoutName)`
 - `isShown(layoutName)` or `hidden(layoutName)` to hide the row entirely (layout resizes)
 - `tooltip = "..."` to show a GameTooltip on hover

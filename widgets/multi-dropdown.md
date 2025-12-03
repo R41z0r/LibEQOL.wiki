@@ -16,6 +16,7 @@ Options:
 - `isSelected(layoutName, value, layoutIndex)` to override the selection lookup
 - `setSelected(layoutName, value, isSelected, layoutIndex)` if you want to handle toggles individually instead of receiving a map
 - `height` to force a scrollable menu
+- `useOldStyle = true` to use the classic `WowStyle1DropdownTemplate` button style
 - `isEnabled(layoutName)` or `disabled(layoutName)` to toggle availability
 - `isShown(layoutName)` or `hidden(layoutName)` to hide the row entirely (layout resizes)
 - `tooltip = "..."` to show a GameTooltip on hover
