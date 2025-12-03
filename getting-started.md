@@ -63,7 +63,7 @@ end)
 - Load `LibStub` before the library when embedding.
 - Edit Mode is blocked in combat; movement callbacks will not fire there.
 - Call `EditMode.internal:RefreshSettings()` after changing data that drives `isEnabled`/`disabled` logic for visible rows.
-- Call `EditMode.internal:RefreshSettingValues()` if you change other setting values inside a `set(...)` handler and want the visible rows to update immediately.
+- Call `EditMode.internal:RefreshSettingValues()` if you change other setting values inside a `set(...)` handler and want the visible rows to update immediately (pass an optional table of specific setting rows to refresh only those).
 - `AddFrame` callback signature: `callback(frame, layoutName, point, x, y)`; anchors stay relative to the frame’s parent (or its existing relative frame when nudging).
 - Per-frame flags (set on the `defaultPosition` table passed to `AddFrame`, or via the setter APIs later):
   - Overlay toggle: `enableOverlayToggle = true` (alias `overlayToggleEnabled = true`) or `EditMode:SetFrameOverlayToggleEnabled(frame, true)`.

@@ -13,7 +13,7 @@
 - `AddFrameSettings(frame, settingsTable)` – adds setting rows. See widget pages for schemas.
 - `AddFrameSettingsButton(frame, data)` – adds a custom button under the settings list. `data` needs `text` and `click` handler.
 - `internal:RefreshSettings()` – re-evaluates `isEnabled`/`disabled` predicates on visible rows.
-- `internal:RefreshSettingValues()` – re-runs `Setup` on visible rows so their displayed values match changes you applied in another setting’s `set(...)`.
+- `internal:RefreshSettingValues(targetSettings?)` – re-runs `Setup` on visible rows so their displayed values match changes you applied in another setting’s `set(...)`. Optionally pass a table of setting row tables to refresh only those rows; by default all visible rows refresh.
 - Settings rows support `tooltip = "..."` to show a GameTooltip on hover.
 
 ## Callbacks
