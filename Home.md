@@ -21,7 +21,7 @@ Download: [CurseForge](https://www.curseforge.com/wow/addons/libeqol)
   - [Multi Dropdown](multi-dropdown)
   - [Slider](slider)
 - Examples
-  - [EditModeExamples.lua](https://github.com/R41z0r/LibEQOLWiki/wiki/EditModeExamples.lua)
+  - [EditModeExamples.lua](https://github.com/R41z0r/LibEQOL/wiki/EditModeExamples.lua)
   - [Overlay toggle + drag predicate + collapse-exclusive](overlay-toggle-example.lua)
 
 ## Settings Mode

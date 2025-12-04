@@ -18,6 +18,6 @@ Notes:
 - Uses a stretch-style header with a plus/minus icon.
 
 Example GIF:
-![Collapsible example](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/assets/widgets/collapsible/example.gif)
+![Collapsible example](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOL/assets/widgets/collapsible/example.gif)
 
 Example:

@@ -39,4 +39,4 @@ Example (radio list):
 ```
 
 Example GIF:
-![Dropdown example](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/assets/widgets/dropdown/example.gif)
+![Dropdown example](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOL/assets/widgets/dropdown/example.gif)

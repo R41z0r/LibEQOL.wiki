@@ -13,8 +13,8 @@
     - [Multi Dropdown](multi-dropdown)
     - [Slider](slider)
   - Examples
-    - [EditModeExamples.lua](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/EditModeExamples.lua)
-    - [Overlay toggle + drag predicate + collapse-exclusive](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/overlay-toggle-example.lua)
+    - [EditModeExamples.lua](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOL/EditModeExamples.lua)
+    - [Overlay toggle + drag predicate + collapse-exclusive](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOL/overlay-toggle-example.lua)
 - Settings Mode
   - [Overview](settings-overview)
   - [Getting started](settings-getting-started)

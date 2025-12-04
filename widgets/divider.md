@@ -14,4 +14,4 @@ Notes:
 - Divider texture matches Blizzard’s `UI-FriendsFrame-OnlineDivider` (330x16).
 
 Example:
-![Divider example](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/assets/widgets/divider/example.png)
+![Divider example](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOL/assets/widgets/divider/example.png)

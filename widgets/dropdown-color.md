@@ -45,4 +45,4 @@ Example:
 ```
 
 Example GIF:
-![Dropdown + Color example](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/assets/widgets/dropdown-color/example.gif)
+![Dropdown + Color example](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOL/assets/widgets/dropdown-color/example.gif)

@@ -27,4 +27,4 @@ Example:
 ```
 
 Example GIF:
-![Checkbox example](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/assets/widgets/checkbox/example.gif)
+![Checkbox example](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOL/assets/widgets/checkbox/example.gif)
