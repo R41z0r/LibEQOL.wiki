@@ -10,6 +10,7 @@ A minimal path to embed and use the `LibEQOLEditMode` sublib from `LibEQOL`.
   ```
   <Include file="libs/LibEQOL/LibEQOL.xml" />
   ```
+  Packaged zips (BigWigs packager) automatically suffix internal template names with `@project-abbreviated-hash@` to avoid “Deferred XML Node … already exists” errors when multiple addons embed the lib.
 
 ## First frame
 ```lua

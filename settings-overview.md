@@ -6,6 +6,7 @@ Helpers for the Blizzard Settings UI. `LibEQOLSettingsMode-1.0` registers catego
 - **Requirements:** Retail WoW 10.0+, `LibStub`. Ship `LibEQOL` as a standalone addon or embedded under `libs/`.
 - **Highlights:** category/subcategory registration, per-addon prefixes for proxy settings, built-in widgets (checkbox, slider, dropdown, multi dropdown, sound dropdown, color overrides panel, buttons, keybinds), search tags, parent gating, `notify` hooks, and optional "New" badges via a resolver.
 - **Entry point:** `local SettingsLib = LibStub("LibEQOLSettingsMode-1.0")` (also exposed via `LibEQOL.SettingsMode` if the umbrella is loaded).
+- **Embedding tip:** To avoid “Deferred XML Node … already exists” when multiple addons embed the lib, the packager suffixes template names with `@project-abbreviated-hash@` (BigWigs packager replaces this automatically). No manual action needed when you ship the packaged zip.
 
 To add “New” badges, register a resolver (per-prefix is recommended):
 - Per-prefix resolver: `SettingsLib:SetNewTagResolverForPrefix("MyAddon_", function(token, tag, categoryID, prefix) ... end)`
