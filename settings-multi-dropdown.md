@@ -12,6 +12,7 @@ Options:
 - `setSelection(selectionMapOrArray)` if you want to receive the whole selection at once.
 - `summary(selectionMap, selectedLabels)` to override the summary text.
 - `hideSummary = true` to remove the summary line.
+- `customText = "..."` (alias `customDefaultText`) to set a custom placeholder when no value is selected. If omitted, the field is empty.
 - Standard fields: `searchtags`, `parent`, `parentCheck`.
 
 Example:
