@@ -18,10 +18,14 @@ SettingsLib:CreateButton(cat, {
 Small hint line.
 ```lua
 SettingsLib:CreateText(cat, "Changes require reload.")
+-- Table form for gating/search:
+SettingsLib:CreateText(cat, { name = "Only with advanced", parentSection = advancedSection, searchtags = { "hint" } })
 ```
 
 ## Header
 Section header.
 ```lua
 SettingsLib:CreateHeader(cat, "Layout")
+-- Table form mirrors CreateText:
+SettingsLib:CreateHeader(cat, { name = "Advanced", parentSection = advancedSection })
 ```

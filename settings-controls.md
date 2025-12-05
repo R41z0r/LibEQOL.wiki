@@ -67,9 +67,26 @@ Single-select with preview. See [Settings Sound Dropdown](settings-sound-dropdow
 ### Color Overrides
 List of swatches with reset/default support. See [Settings Color Overrides](settings-color-overrides).
 
+### Expandable Section
+Collapsible group header. Pass `parentSection` (or `expandWith`) into child controls to tie their `ShownPredicate` to the section state.
+```lua
+local section = SettingsLib:CreateExpandableSection(cat, {
+    name = "Advanced",
+    expanded = true,          -- default
+    colorizeTitle = true,     -- optional: use highlight/disabled swap; otherwise stays default yellow
+})
+
+SettingsLib:CreateCheckbox(cat, {
+    key = "AdvancedToggle",
+    name = "Enable advanced",
+    parentSection = section,  -- hides with the section
+})
+```
+While the Settings search box has text, sections are treated as expanded so matches stay visible.
+
 ## Utility controls
-- `CreateHeader(cat, text)` – see [Button / Text / Header](settings-button).
-- `CreateText(cat, text)` – hint line with small text styling (see [Button / Text / Header](settings-button)).
+- `CreateHeader(cat, text|table)` – see [Button / Text / Header](settings-button). Table form supports `name`, `searchtags`, `parent`, `parentSection`/`expandWith`, etc.
+- `CreateText(cat, text|table)` – hint line with small text styling (see [Button / Text / Header](settings-button)). Table form supports the same optional fields as `CreateHeader`.
 - `CreateButton(cat, { text, func|click, desc?, searchtags? })` – uses the Settings button template (see [Button / Text / Header](settings-button)).
 - `CreateKeybind(cat, { bindingIndex, key?, name?, desc?, searchtags? })` – see [Keybind](settings-keybind).
 
@@ -79,3 +96,4 @@ List of swatches with reset/default support. See [Settings Color Overrides](sett
 - `varType` defaults based on the `default` type (number/boolean/string).
 - Sliders support `formatter(value)` for the right-hand label.
 - To trigger downstream updates, set `notify` on the control data or call `SettingsLib:AttachNotify(settingOrInitializer, "YourTag")`.
+- All controls accept `parentSection`/`expandWith` to inherit visibility from an expandable section.
