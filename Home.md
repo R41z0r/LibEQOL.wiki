@@ -7,6 +7,17 @@ LibEQOL ships two helper modules:
 The umbrella loader (`LibEQOL.lua`) surfaces sublibs on `_G.LibEQOL`. Load `LibStub` before the library when embedding.
 Download: [CurseForge](https://www.curseforge.com/wow/addons/libeqol)
 
+## Install / embed
+- Standalone: drop `LibEQOL` into `Interface/AddOns` and enable it (loads automatically).
+- Embedded: place it under `libs/` and include `LibEQOL.xml` before calling the API.
+- Packaging/CI: **Do not list LibEQOL as a BigWigs packager External** (it can bleed into other addons and cause XML/template conflicts). Vendor it into your repo instead; the GitHub Action in this repo downloads the latest release ZIP, extracts it to `destination/LibEQOL`, and stages it for commit:
+  ```yaml
+  - name: Install LibEQOL
+    uses: R41z0r/LibEQOL@v1.0.0
+    with:
+      destination: EnhanceQoL/libs   # results in EnhanceQoL/libs/LibEQOL
+  ```
+
 ## Edit Mode
 - [Getting started](getting-started)
 - [API](api)
