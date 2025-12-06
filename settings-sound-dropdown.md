@@ -13,7 +13,7 @@ Options:
 - `playbackChannel` (string, e.g. `"Master"`) or `getPlaybackChannel(value)`.
 - UI tweaks: `placeholderText`, `previewTooltip`, `menuHeight`, `frameWidth`, `frameHeight`, `dropdownTemplate`, `dropdownAnchors`, `previewButtonAnchor`, `previewWidth`, `previewIconTexture`/`previewIconAtlas`.
 - `callback(value, option)` fires after selection.
-- Standard fields: `searchtags`, `parent`, `parentCheck`.
+- Standard fields: `searchtags`, `parent`, `parentCheck`, `isEnabled`.
 
 Example:
 ```lua
@@ -31,5 +31,8 @@ SettingsLib:CreateSoundDropdown(category, {
     soundResolver = resolveLSMSound,
     playbackChannel = "Master",
     callback = function(value) print("Selected sound:", value) end,
+    parent = parentInitializer, -- optional: hide/disable with another control
+    parentCheck = function() return MyDB.alertsEnabled end,
+    isEnabled = function() return not InCombatLockdown() end,
 })
 ```

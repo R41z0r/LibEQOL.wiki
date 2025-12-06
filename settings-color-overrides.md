@@ -9,7 +9,8 @@ Required:
 
 Options:
 - `getDefaultColor(entry)` to provide a reset target.
-- `parentCheck`/`parent` to gate visibility or enabling.
+- `parent`/`parentCheck` to gate visibility or enabling (parent is another initializer; `parentCheck` is a bool or function returning true to enable/show).
+- `isEnabled` (bool/function) for an extra enable rule; ignored when `parentCheck` is present.
 
 Example:
 ```lua
@@ -28,5 +29,8 @@ SettingsLib:CreateColorOverrides(category, {
     getDefaultColor = function(entry)
         return entry.key == "BACKGROUND" and { r = 0, g = 0, b = 0 } or nil
     end,
+    parent = parentInitializer, -- optional: hide/disable with another control
+    parentCheck = function() return MyDB.enabled end,
+    isEnabled = function() return not InCombatLockdown() end,
 })
 ```

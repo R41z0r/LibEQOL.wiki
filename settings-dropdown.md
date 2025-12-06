@@ -9,7 +9,9 @@ Required:
 
 Options:
 - `varType` (defaults from the type of `default`).
-- `desc`, `searchtags`, `parent`, `parentCheck`.
+- `desc`, `searchtags`.
+- `parent` / `parentCheck` to gate visibility/enabling (parent is another initializer; `parentCheck` is a bool or function returning true to enable/show).
+- `isEnabled` (bool/function) for an extra enable rule; ignored when `parentCheck` is present.
 - `notify` to call `Settings.NotifyUpdate(...)` on change.
 
 Example (static list):
@@ -22,6 +24,9 @@ SettingsLib:CreateDropdown(cat, {
     get = function() return MyDB.profile end,
     set = function(value) MyDB.profile = value end,
     notify = true, -- uses the setting variable as tag
+    parent = parentInitializer, -- optional: hide/disable with another control
+    parentCheck = function() return MyDB.enabled end,
+    isEnabled = function() return not InCombatLockdown() end,
 })
 ```
 
@@ -35,5 +40,7 @@ SettingsLib:CreateDropdown(cat, {
     end,
     get = function() return MyDB.theme end,
     set = function(value) MyDB.theme = value end,
+    parent = parentInitializer,
+    parentCheck = function() return MyDB.enabled end,
 })
 ```

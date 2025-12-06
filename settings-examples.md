@@ -3,7 +3,12 @@
 ## Compact setup
 ```lua
 local SettingsLib = LibStub("LibEQOLSettingsMode-1.0")
-SettingsLib:SetVariablePrefix("MyAddon_")
+-- Deprecated: SetVariablePrefix("MyAddon_") still works for now, but will be removed.
+-- Prefer passing prefix per control.
+-- Optional: badge resolver (deprecated). Prefer SetNewTagResolverForPrefix("MyAddon_", fn).
+-- SettingsLib:SetNewTagResolver(function(idOrVar)
+--     return idOrVar == "MyAddon_NewFeature"
+-- end)
 
 local cat = SettingsLib:CreateRootCategory("My AddOn")
 

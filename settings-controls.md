@@ -8,10 +8,10 @@ API surface for `LibEQOLSettingsMode-1.0`. All controls accept:
   - Tags are auto-prefixed with your current prefix when missing.
 
 ## Categories
-- `CreateRootCategory(name, sort?, newTagID?)` – registers the top-level AddOn category. Defaults to alphabetical sort. `newTagID` is passed to your `SetNewTagResolver` as the second argument.
-- `CreateCategory(parentCategory, name, sort?, newTagID?)` – registers a subcategory under `parentCategory` (or the root if omitted). `newTagID` is passed to your resolver.
-- `SetVariablePrefix(prefix)` – prefix used when proxy settings are registered (defaults to `LibEQOLSettings_...`; set a unique one per addon before creating controls).
-- `SetNewTagResolver(function(idOrVar, tag?) -> bool)` – decide whether to show the “New” badge on categories/controls (receives category ID or setting variable; for categories also the optional `newTagID` you passed in).
+- `CreateRootCategory(name, sort?, newTagID?, prefix?)` – registers the top-level AddOn category. Defaults to alphabetical sort. `newTagID` is passed to your `SetNewTagResolver` as the second argument. Optional `prefix` overrides the active prefix for this category’s tags/badges.
+- `CreateCategory(parentCategory, name, sort?, newTagID?, prefix?)` – registers a subcategory under `parentCategory` (or the root if omitted). `newTagID` is passed to your resolver. Optional `prefix` overrides the active prefix for this category.
+- `SetVariablePrefix(prefix)` – deprecated (will be removed); still sets the default prefix for now. Prefer passing `data.prefix` (or `data.variable`) per control. One of these is required.
+- `SetNewTagResolverForPrefix(prefix, function(idOrVar, tag?, categoryID?, prefix?) -> bool)` – decide whether to show the “New” badge on categories/controls for a given prefix (receives category ID or setting variable; for categories also the optional `newTagID` you passed in). Legacy `SetNewTagResolver` is deprecated.
 
 ## Core controls
 
@@ -26,7 +26,10 @@ SettingsLib:CreateCheckbox(cat, {
     set = function(value) MyDB.showTitle = value end,
     desc = "Toggle the title text.",
     notify = "EQOL_ShowTitleChanged",
-    prefix = "MyAddon_", -- optional per-control override (else uses SetVariablePrefix)
+    prefix = "MyAddon_", -- required unless you called SetVariablePrefix earlier for this addon (deprecated)
+    parent = alertsInitializer,                   -- optional: hide/disable with this parent initializer
+    parentCheck = function() return MyDB.foo end, -- optional: predicate to decide if enabled/shown; defaults to parent state
+    isEnabled = function() return true end,       -- optional: additional enable predicate (ignored if parentCheck is set)
 })
 ```
 
@@ -41,6 +44,9 @@ SettingsLib:CreateSlider(cat, {
     get = function() return MyDB.scale end,
     set = function(value) MyDB.scale = value end,
     formatter = function(value) return string.format("%.2fx", value) end,
+    parent = alertsInitializer, -- optional: hide/disable with parent
+    parentCheck = function() return MyDB.enabled end,
+    isEnabled = function() return not InCombatLockdown() end,
 })
 ```
 
@@ -56,17 +62,45 @@ SettingsLib:CreateDropdown(cat, {
     end,
     get = function() return MyDB.profile end,
     set = function(value) MyDB.profile = value end,
+    parent = alertsInitializer, -- optional: hide/disable with parent
+    parentCheck = function() return MyDB.enabled end,
+    isEnabled = function() return true end,
 })
 ```
 
 ### Multi Dropdown
-Checkbox menu with summary text. See [Settings Multi Dropdown](settings-multi-dropdown) for full notes.
+Checkbox menu with summary text. Supports `parent`, `parentCheck`, and `isEnabled` like other controls. See [Settings Multi Dropdown](settings-multi-dropdown) for full notes.
+```lua
+SettingsLib:CreateMultiDropdown(cat, {
+    key = "Roles",
+    name = "Roles",
+    values = { { text = "Tank", value = "TANK" }, { text = "Healer", value = "HEALER" }, { text = "DPS", value = "DPS" }, },
+    getSelection = function() return MyDB.roles end,
+    setSelection = function(selection) MyDB.roles = selection end,
+    parent = alertsInitializer,
+    parentCheck = function() return MyDB.enabled end,
+    isEnabled = function() return not InCombatLockdown() end,
+})
+```
 
 ### Sound Dropdown
-Single-select with preview. See [Settings Sound Dropdown](settings-sound-dropdown) for full notes.
+Single-select with preview. Supports `parent`, `parentCheck`, and `isEnabled`. See [Settings Sound Dropdown](settings-sound-dropdown) for full notes.
+```lua
+SettingsLib:CreateSoundDropdown(cat, {
+    key = "Sound",
+    name = "Alert sound",
+    values = { "ReadyCheck", "RaidWarning", 567482 },
+    get = function() return MyDB.sound end,
+    set = function(value) MyDB.sound = value end,
+    playbackChannel = "Master",
+    parent = alertsInitializer,
+    parentCheck = function() return MyDB.alertsEnabled end,
+    isEnabled = function() return not InCombatLockdown() end,
+})
+```
 
 ### Color Overrides
-List of swatches with reset/default support. See [Settings Color Overrides](settings-color-overrides).
+List of swatches with reset/default support. Accepts the same dependency fields (`parent`, `parentCheck`, `isEnabled`). See [Settings Color Overrides](settings-color-overrides).
 
 ### Expandable Section
 Collapsible group header. Pass `parentSection` (or `expandWith`) into child controls to tie their `ShownPredicate` to the section state.
@@ -84,6 +118,34 @@ SettingsLib:CreateCheckbox(cat, {
 })
 ```
 While the Settings search box has text, sections are treated as expanded so matches stay visible.
+
+## Dependencies and gating
+- `parent` – pass another initializer to hide/disable this control alongside the parent (Blizzard Settings handles the linkage). Use when a child should only show while a checkbox is on-screen.
+- `parentCheck` – optional bool/function used with `parent` to decide whether the child is enabled/shown (e.g. `function() return MyDB.alertsEnabled end`). If omitted, the parent’s state drives the child.
+- `isEnabled` – predicate (or bool) routed into `AddModifyPredicate`; disables the row when false (no hiding). Ignored when `parentCheck` is present.
+- `parentSection` / `expandWith` – tie a row to an expandable section (see `CreateExpandableSection`).
+
+Example: child dropdown only when the toggle is visible and active; also disabled in combat:
+```lua
+local alerts = SettingsLib:CreateCheckbox(cat, {
+    key = "AlertsEnabled",
+    name = "Enable alerts",
+    default = true,
+    get = function() return MyDB.alertsEnabled end,
+    set = function(v) MyDB.alertsEnabled = v end,
+})
+
+SettingsLib:CreateSoundDropdown(cat, {
+    key = "AlertSound",
+    name = "Alert sound",
+    values = { "ReadyCheck", "RaidWarning", 567482 },
+    get = function() return MyDB.sound end,
+    set = function(v) MyDB.sound = v end,
+    parent = alerts,                               -- hide/disable with the toggle
+    parentCheck = function() return MyDB.alertsEnabled end, -- only enabled when toggle is true
+    isEnabled = function() return not InCombatLockdown() end, -- additional disable rule
+})
+```
 
 ## Utility controls
 - `CreateHeader(cat, text|table)` – see [Button / Text / Header](settings-button). Table form supports `name`, `searchtags`, `parent`, `parentSection`/`expandWith`, etc.

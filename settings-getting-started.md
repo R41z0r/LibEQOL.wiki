@@ -5,10 +5,12 @@ Minimal flow to add a Settings category with a few rows.
 ## 1) Load the library
 ```lua
 local SettingsLib = LibStub("LibEQOLSettingsMode-1.0")
-SettingsLib:SetVariablePrefix("MyAddon_") -- required: set before creating controls (unique per addon)
-SettingsLib:SetNewTagResolver(function(idOrVar)
-    return MyAddonNewFlags[idOrVar] == true
-end)
+-- Deprecated: SetVariablePrefix("MyAddon_") still works for now, but will be removed.
+-- Prefer passing prefix = "MyAddon_" (or variable) per control.
+-- Optional: badge resolver (deprecated global API). Prefer SetNewTagResolverForPrefix(prefix, resolver).
+-- SettingsLib:SetNewTagResolver(function(idOrVar)
+--     return MyAddonNewFlags[idOrVar] == true
+-- end)
 -- optional: mark downstream listeners when a setting changes
 -- SettingsLib:AttachNotify(settingOrInitializer, "MyTag")
 ```
@@ -77,5 +79,26 @@ SettingsLib:CreateSoundDropdown(rootCategory, {
 - Disable modification without a parent: pass `isEnabled = function() return condition end` (uses `AddModifyPredicate`; ignored when `parentCheck` is set).
 - Add search tags with `searchtags = { "combat", "alert" }`.
 - Use `desc` to show hover tooltip text on controls.
+
+Example: only show/enable the sound picker when alerts are enabled:
+```lua
+local alerts = SettingsLib:CreateCheckbox(rootCategory, {
+    key = "AlertsEnabled",
+    name = "Enable alerts",
+    default = true,
+    get = function() return MyDB.alertsEnabled end,
+    set = function(v) MyDB.alertsEnabled = v end,
+})
+
+SettingsLib:CreateSoundDropdown(rootCategory, {
+    key = "AlertSound",
+    name = "Alert sound",
+    values = { "ReadyCheck", "RaidWarning" },
+    get = function() return MyDB.sound end,
+    set = function(v) MyDB.sound = v end,
+    parent = alerts,                               -- hide/disable with the toggle
+    parentCheck = function() return MyDB.alertsEnabled end,
+})
+```
 
 Next: see [Controls](settings-controls) for the full surface area and [Examples](settings-examples) for a fuller setup.
