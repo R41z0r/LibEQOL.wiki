@@ -7,6 +7,8 @@ API surface for `LibEQOLSettingsMode-1.0`. All controls accept:
 - `notify` – call `Settings.NotifyUpdate(tag)` when the value changes. If `notify = true`, the setting’s variable is used; otherwise pass a custom tag. You can also call `SettingsLib:AttachNotify(settingOrInitializer, tag)` manually.
   - Tags are auto-prefixed with your current prefix when missing.
 
+Examples that reference `parent = alerts` assume you created a parent initializer first, e.g. `local alerts = SettingsLib:CreateCheckbox(cat, { key = "AlertsEnabled", name = "Enable alerts" })`.
+
 ## Categories
 - `CreateRootCategory(name, sort?, newTagID?, prefix?)` – registers the top-level AddOn category. Defaults to alphabetical sort. `newTagID` is passed to your `SetNewTagResolver` as the second argument. Optional `prefix` overrides the active prefix for this category’s tags/badges.
 - `CreateCategory(parentCategory, name, sort?, newTagID?, prefix?)` – registers a subcategory under `parentCategory` (or the root if omitted). `newTagID` is passed to your resolver. Optional `prefix` overrides the active prefix for this category.
@@ -27,7 +29,7 @@ SettingsLib:CreateCheckbox(cat, {
     desc = "Toggle the title text.",
     notify = "EQOL_ShowTitleChanged",
     prefix = "MyAddon_", -- required unless you called SetVariablePrefix earlier for this addon (deprecated)
-    parent = alertsInitializer,                   -- optional: hide/disable with this parent initializer
+    parent = alerts,                              -- optional: hide/disable with this parent initializer
     parentCheck = function() return MyDB.foo end, -- optional: predicate to decide if enabled/shown; defaults to parent state
     isEnabled = function() return true end,       -- optional: additional enable predicate (ignored if parentCheck is set)
 })
@@ -44,7 +46,7 @@ SettingsLib:CreateSlider(cat, {
     get = function() return MyDB.scale end,
     set = function(value) MyDB.scale = value end,
     formatter = function(value) return string.format("%.2fx", value) end,
-    parent = alertsInitializer, -- optional: hide/disable with parent
+    parent = alerts,            -- optional: hide/disable with parent
     parentCheck = function() return MyDB.enabled end,
     isEnabled = function() return not InCombatLockdown() end,
 })
@@ -62,7 +64,7 @@ SettingsLib:CreateDropdown(cat, {
     end,
     get = function() return MyDB.profile end,
     set = function(value) MyDB.profile = value end,
-    parent = alertsInitializer, -- optional: hide/disable with parent
+    parent = alerts,            -- optional: hide/disable with parent
     parentCheck = function() return MyDB.enabled end,
     isEnabled = function() return true end,
 })
@@ -77,7 +79,7 @@ SettingsLib:CreateMultiDropdown(cat, {
     values = { { text = "Tank", value = "TANK" }, { text = "Healer", value = "HEALER" }, { text = "DPS", value = "DPS" }, },
     getSelection = function() return MyDB.roles end,
     setSelection = function(selection) MyDB.roles = selection end,
-    parent = alertsInitializer,
+    parent = alerts,
     parentCheck = function() return MyDB.enabled end,
     isEnabled = function() return not InCombatLockdown() end,
 })
@@ -93,7 +95,7 @@ SettingsLib:CreateSoundDropdown(cat, {
     get = function() return MyDB.sound end,
     set = function(value) MyDB.sound = value end,
     playbackChannel = "Master",
-    parent = alertsInitializer,
+    parent = alerts,
     parentCheck = function() return MyDB.alertsEnabled end,
     isEnabled = function() return not InCombatLockdown() end,
 })
