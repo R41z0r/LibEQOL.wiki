@@ -74,6 +74,7 @@ SettingsLib:CreateSoundDropdown(rootCategory, {
 
 ## 4) Optional helpers
 - Gate a row behind another initializer: pass `parent = otherInitializer` or `parentCheck = function() return condition end`.
+- Disable modification without a parent: pass `isEnabled = function() return condition end` (uses `AddModifyPredicate`; ignored when `parentCheck` is set).
 - Add search tags with `searchtags = { "combat", "alert" }`.
 - Use `desc` to show hover tooltip text on controls.
 

@@ -2,6 +2,7 @@
 
 API surface for `LibEQOLSettingsMode-1.0`. All controls accept:
 - `parent` / `parentCheck` – gate visibility/enabling off another initializer or predicate.
+- `isEnabled` – predicate (or bool) passed into `AddModifyPredicate`; ignored when `parentCheck` is present. Lets you disable the row when it returns `false` without wiring a parent.
 - `searchtags` – improves Settings search.
 - `notify` – call `Settings.NotifyUpdate(tag)` when the value changes. If `notify = true`, the setting’s variable is used; otherwise pass a custom tag. You can also call `SettingsLib:AttachNotify(settingOrInitializer, tag)` manually.
   - Tags are auto-prefixed with your current prefix when missing.
