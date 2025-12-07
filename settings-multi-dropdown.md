@@ -14,6 +14,7 @@ Options:
 - `hideSummary = true` to remove the summary line.
 - `customText = "..."` (alias `customDefaultText`) to set a custom placeholder when no value is selected. If omitted, the field is empty.
 - Standard fields: `searchtags`, `parent`, `parentCheck`, `isEnabled`.
+- For map-style `values`, set `order = { "KEY1", "KEY2", ... }` on the data; any keys not listed appear afterward.
 
 Example:
 ```lua

@@ -13,6 +13,7 @@ Options:
 - `playbackChannel` (string, e.g. `"Master"`) or `getPlaybackChannel(value)`.
 - UI tweaks: `placeholderText`, `previewTooltip`, `menuHeight`, `frameWidth`, `frameHeight`, `dropdownTemplate`, `dropdownAnchors`, `previewButtonAnchor`, `previewWidth`, `previewIconTexture`/`previewIconAtlas`.
 - `callback(value, option)` fires after selection.
+- Ordering for map-style `values`: use `order = { "Key1", "Key2", ... }`; remaining entries are appended.
 - Standard fields: `searchtags`, `parent`, `parentCheck`, `isEnabled`.
 
 Example:

@@ -13,6 +13,7 @@ Options:
 - `parent` / `parentCheck` to gate visibility/enabling (parent is another initializer; `parentCheck` is a bool or function returning true to enable/show).
 - `isEnabled` (bool/function) for an extra enable rule; ignored when `parentCheck` is present.
 - `notify` to call `Settings.NotifyUpdate(...)` on change.
+- For map-style `values`, you can pass `order = { "Key1", "Key2", ... }` alongside the data; any remaining entries are appended afterward.
 
 Example (static list):
 ```lua
