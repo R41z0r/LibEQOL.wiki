@@ -13,6 +13,7 @@ Options:
 - `summary(selectionMap, selectedLabels)` to override the summary text.
 - `hideSummary = true` to remove the summary line.
 - `customText = "..."` (alias `customDefaultText`) to set a custom placeholder when no value is selected. If omitted, the field is empty.
+- `defaultSelection` (map or array) to define the reset target; defaults to “empty selection” when omitted.
 - Standard fields: `searchtags`, `parent`, `parentCheck`, `isEnabled`.
 - For map-style `values`, set `order = { "KEY1", "KEY2", ... }` on the data; any keys not listed appear afterward.
 
