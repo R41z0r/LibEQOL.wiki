@@ -1,6 +1,7 @@
 # Controls
 
 API surface for `LibEQOLSettingsMode-1.0`. All controls accept:
+- `prefix` **or** `variable` for Settings-backed controls (checkbox, slider, dropdown, multi dropdown, sound dropdown). Required unless you called `SetVariablePrefix` earlier (deprecated); otherwise registration errors. `prefix` is prepended to `key` to form the setting variable.
 - `parent` / `parentCheck` – gate visibility/enabling off another initializer or predicate.
 - `isEnabled` – predicate (or bool) passed into `AddModifyPredicate`; ignored when `parentCheck` is present. Lets you disable the row when it returns `false` without wiring a parent.
 - `searchtags` – improves Settings search.
@@ -26,9 +27,9 @@ SettingsLib:CreateCheckbox(cat, {
     default = true,
     get = function() return MyDB.showTitle end,
     set = function(value) MyDB.showTitle = value end,
+    prefix = "MyAddon_",      -- or variable = "MyAddon_ShowTitle"
     desc = "Toggle the title text.",
     notify = "EQOL_ShowTitleChanged",
-    prefix = "MyAddon_", -- required unless you called SetVariablePrefix earlier for this addon (deprecated)
     parent = alerts,                              -- optional: hide/disable with this parent initializer
     parentCheck = function() return MyDB.foo end, -- optional: predicate to decide if enabled/shown; defaults to parent state
     isEnabled = function() return true end,       -- optional: additional enable predicate (ignored if parentCheck is set)
@@ -45,6 +46,7 @@ SettingsLib:CreateSlider(cat, {
     default = 1,
     get = function() return MyDB.scale end,
     set = function(value) MyDB.scale = value end,
+    prefix = "MyAddon_",
     formatter = function(value) return string.format("%.2fx", value) end,
     parent = alerts,            -- optional: hide/disable with parent
     parentCheck = function() return MyDB.enabled end,
@@ -64,6 +66,7 @@ SettingsLib:CreateDropdown(cat, {
     end,
     get = function() return MyDB.profile end,
     set = function(value) MyDB.profile = value end,
+    prefix = "MyAddon_",
     parent = alerts,            -- optional: hide/disable with parent
     parentCheck = function() return MyDB.enabled end,
     isEnabled = function() return true end,
@@ -79,6 +82,7 @@ SettingsLib:CreateMultiDropdown(cat, {
     values = { { text = "Tank", value = "TANK" }, { text = "Healer", value = "HEALER" }, { text = "DPS", value = "DPS" }, },
     getSelection = function() return MyDB.roles end,
     setSelection = function(selection) MyDB.roles = selection end,
+    prefix = "MyAddon_",
     parent = alerts,
     parentCheck = function() return MyDB.enabled end,
     isEnabled = function() return not InCombatLockdown() end,
@@ -94,6 +98,7 @@ SettingsLib:CreateSoundDropdown(cat, {
     values = { "ReadyCheck", "RaidWarning", 567482 },
     get = function() return MyDB.sound end,
     set = function(value) MyDB.sound = value end,
+    prefix = "MyAddon_",
     playbackChannel = "Master",
     parent = alerts,
     parentCheck = function() return MyDB.alertsEnabled end,
@@ -102,7 +107,7 @@ SettingsLib:CreateSoundDropdown(cat, {
 ```
 
 ### Color Overrides
-List of swatches with reset/default support. Accepts the same dependency fields (`parent`, `parentCheck`, `isEnabled`). See [Settings Color Overrides](settings-color-overrides).
+List of swatches with reset/default support. Accepts the same dependency fields (`parent`, `parentCheck`, `isEnabled`). Supports `hasOpacity` to surface the alpha slider. See [Settings Color Overrides](settings-color-overrides).
 
 ### Expandable Section
 Collapsible group header. Pass `parentSection` (or `expandWith`) into child controls to tie their `ShownPredicate` to the section state.

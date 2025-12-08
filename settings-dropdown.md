@@ -3,16 +3,19 @@
 Single-select dropdown for the Blizzard Settings UI.
 
 Required:
-- `key`, `name`
+- `key`, `name` (or `text`)
+- `prefix` **or** `variable` (or set a global prefix via `SetVariablePrefix`, deprecated).
 - `values`/`options` (array or key/value map) **or** `optionfunc()`
-- `get()`, `set(value)`
+- `get()`, `set(value)`; `default` is optional (used for reset tracking and varType inference).
 
 Options:
-- `varType` (defaults from the type of `default`).
+- `varType` (defaults from the type of `default`: number → `Number`, boolean → `Boolean`, else `String`).
 - `desc`, `searchtags`.
 - `parent` / `parentCheck` to gate visibility/enabling (parent is another initializer; `parentCheck` is a bool or function returning true to enable/show).
 - `isEnabled` (bool/function) for an extra enable rule; ignored when `parentCheck` is present.
 - `notify` to call `Settings.NotifyUpdate(...)` on change.
+  - Tags are auto-prefixed with your current prefix.
+- `parentSection`/`expandWith` to inherit visibility from an expandable section.
 - For map-style `values`, you can pass `order = { "Key1", "Key2", ... }` alongside the data; any remaining entries are appended afterward.
 
 Example (static list):
@@ -24,6 +27,7 @@ SettingsLib:CreateDropdown(cat, {
     values = { Default = "Default", Raid = "Raid", Solo = "Solo" },
     get = function() return MyDB.profile end,
     set = function(value) MyDB.profile = value end,
+    prefix = "MyAddon_",
     notify = true, -- uses the setting variable as tag
     parent = parentInitializer, -- optional: hide/disable with another control
     parentCheck = function() return MyDB.enabled end,
@@ -41,6 +45,7 @@ SettingsLib:CreateDropdown(cat, {
     end,
     get = function() return MyDB.theme end,
     set = function(value) MyDB.theme = value end,
+    prefix = "MyAddon_",
     parent = parentInitializer,
     parentCheck = function() return MyDB.enabled end,
 })

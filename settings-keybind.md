@@ -9,6 +9,7 @@ Options:
 - `searchtags`.
 - `parent` / `parentCheck` to gate visibility/enabling (parent is another initializer; `parentCheck` is a bool or function returning true to enable/show).
 - `isEnabled` (bool/function) for an extra enable rule; ignored when `parentCheck` is present.
+- `parentSection`/`expandWith` to inherit visibility from an expandable section.
 
 Example:
 ```lua

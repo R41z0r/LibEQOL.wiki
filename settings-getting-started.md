@@ -5,6 +5,7 @@ Minimal flow to add a Settings category with a few rows.
 ## 1) Load the library
 ```lua
 local SettingsLib = LibStub("LibEQOLSettingsMode-1.0")
+local PREFIX = "MyAddon_" -- required: pass prefix or variable per control (SetVariablePrefix is deprecated)
 -- Deprecated: SetVariablePrefix("MyAddon_") still works for now, but will be removed.
 -- Prefer passing prefix = "MyAddon_" (or variable) per control.
 -- Optional: badge resolver (deprecated global API). Prefer SetNewTagResolverForPrefix(prefix, resolver).
@@ -31,6 +32,7 @@ SettingsLib:CreateCheckbox(rootCategory, {
     get = function() return MyDB.showTitle end,
     set = function(value) MyDB.showTitle = value end,
     desc = "Toggle the title text on your frame.",
+    prefix = PREFIX,
 })
 
 -- Slider
@@ -44,6 +46,7 @@ SettingsLib:CreateSlider(rootCategory, {
     get = function() return MyDB.scale end,
     set = function(value) MyDB.scale = value end,
     formatter = function(value) return string.format("%.2fx", value) end,
+    prefix = PREFIX,
 })
 
 -- Multi dropdown (checkbox menu)
@@ -61,6 +64,7 @@ SettingsLib:CreateMultiDropdown(rootCategory, {
     setSelection = function(selection)
         MyDB.roles = selection
     end,
+    prefix = PREFIX,
 })
 
 -- Sound dropdown with preview
@@ -71,6 +75,7 @@ SettingsLib:CreateSoundDropdown(rootCategory, {
     get = function() return MyDB.sound end,
     set = function(value) MyDB.sound = value end,
     playbackChannel = "Master",
+    prefix = PREFIX,
 })
 ```
 
@@ -88,6 +93,7 @@ local alerts = SettingsLib:CreateCheckbox(rootCategory, {
     default = true,
     get = function() return MyDB.alertsEnabled end,
     set = function(v) MyDB.alertsEnabled = v end,
+    prefix = PREFIX,
 })
 
 SettingsLib:CreateSoundDropdown(rootCategory, {
@@ -96,6 +102,7 @@ SettingsLib:CreateSoundDropdown(rootCategory, {
     values = { "ReadyCheck", "RaidWarning" },
     get = function() return MyDB.sound end,
     set = function(v) MyDB.sound = v end,
+    prefix = PREFIX,
     parent = alerts,                               -- hide/disable with the toggle
     parentCheck = function() return MyDB.alertsEnabled end,
 })

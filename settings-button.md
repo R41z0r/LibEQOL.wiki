@@ -13,6 +13,7 @@ SettingsLib:CreateButton(cat, {
     parent = someInitializer, -- optional gating
     parentCheck = function() return MyDB.enabled end, -- optional bool/function
     isEnabled = function() return not InCombatLockdown() end,
+    parentSection = advancedSection, -- optional: inherit visibility from an expandable section
 })
 ```
 
@@ -21,7 +22,7 @@ Small hint line.
 ```lua
 SettingsLib:CreateText(cat, "Changes require reload.")
 -- Table form for gating/search:
-SettingsLib:CreateText(cat, { name = "Only with advanced", parentSection = advancedSection, searchtags = { "hint" }, parent = someInitializer, parentCheck = function() return true end })
+SettingsLib:CreateText(cat, { name = "Only with advanced", parentSection = advancedSection, searchtags = { "hint" }, parent = someInitializer, parentCheck = function() return true end, isEnabled = function() return true end })
 ```
 
 ## Header
@@ -29,5 +30,5 @@ Section header.
 ```lua
 SettingsLib:CreateHeader(cat, "Layout")
 -- Table form mirrors CreateText:
-SettingsLib:CreateHeader(cat, { name = "Advanced", parentSection = advancedSection, parent = someInitializer, parentCheck = function() return true end })
+SettingsLib:CreateHeader(cat, { name = "Advanced", parentSection = advancedSection, parent = someInitializer, parentCheck = function() return true end, isEnabled = function() return true end })
 ```

@@ -13,6 +13,8 @@ Options:
 - `isEnabled` (bool/function) for an extra enable rule; ignored when `parentCheck` is present.
 - `colorizeLabel = true` (alias `colorizeText`) to tint the row label with the current swatch color instead of the default font color.
 - `hasOpacity = true` to show the alpha slider and pass alpha through to `getColor`/`setColor`/`getDefaultColor`. Defaults to off. `ColorMixin` is still unsupported; use separate return values.
+- `parentSection`/`expandWith` to inherit visibility from an expandable section.
+- Layout: `rowHeight` (default 20), `spacing` (default 10), `basePadding` (default 16), `height` (force a fixed height), `minHeight` (floor the auto height). Rows are measured dynamically from the number of entries.
 
 Example:
 ```lua

@@ -3,6 +3,7 @@
 ## Compact setup
 ```lua
 local SettingsLib = LibStub("LibEQOLSettingsMode-1.0")
+local PREFIX = "MyAddon_" -- required: prefix or variable per control (SetVariablePrefix is deprecated)
 -- Deprecated: SetVariablePrefix("MyAddon_") still works for now, but will be removed.
 -- Prefer passing prefix per control.
 -- Optional: badge resolver (deprecated). Prefer SetNewTagResolverForPrefix("MyAddon_", fn).
@@ -19,6 +20,7 @@ SettingsLib:CreateCheckbox(cat, {
     default = true,
     get = function() return MyDB.enabled end,
     set = function(value) MyDB.enabled = value end,
+    prefix = PREFIX,
 })
 
 -- Slider
@@ -32,6 +34,7 @@ SettingsLib:CreateSlider(cat, {
     get = function() return MyDB.opacity end,
     set = function(value) MyDB.opacity = value end,
     formatter = function(value) return string.format("%d%%", value * 100) end,
+    prefix = PREFIX,
 })
 
 -- Multi dropdown
@@ -41,6 +44,7 @@ SettingsLib:CreateMultiDropdown(cat, {
     values = { { text = "Tank", value = "TANK" }, { text = "Healer", value = "HEALER" }, { text = "DPS", value = "DPS" }, },
     getSelection = function() return MyDB.roles end,
     setSelection = function(selection) MyDB.roles = selection end,
+    prefix = PREFIX,
 })
 
 -- Sound dropdown
@@ -51,6 +55,7 @@ SettingsLib:CreateSoundDropdown(cat, {
     get = function() return MyDB.sound end,
     set = function(value) MyDB.sound = value end,
     playbackChannel = "Master",
+    prefix = PREFIX,
 })
 
 -- Extra button
@@ -75,6 +80,7 @@ SettingsLib:CreateDropdown(cat, {
     end,
     get = function() return MyDB.activeProfile end,
     set = function(value) MyDB.activeProfile = value end,
+    prefix = PREFIX,
 })
 ```
 
