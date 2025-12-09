@@ -14,7 +14,7 @@ Options:
 - `playbackChannel` (string, e.g. `"Master"`) or `getPlaybackChannel(value)`.
 - `callback(value, option)` fires after selection.
 - Ordering for map-style `values`: use `order = { "Key1", "Key2", ... }`; remaining entries are appended.
-- UI tweaks: `placeholderText` (default “None”), `previewTooltip` (default “Preview”), `menuHeight` (default 200), `frameWidth`/`frameHeight` (defaults 280/26).
+- UI tweaks: `placeholderText` (default “None”), `previewTooltip` (default “Preview”), `menuHeight` (default 200), `frameWidth`/`frameHeight` (defaults 280/26), `dropdownTemplate` (defaults to `SettingsDropdownWithButtonsTemplate`). Preview button offset is nudged +3px by default; dropdown width is derived from `frameWidth` minus the preview button (~30px); set `frameWidth` to tune it.
 - Standard fields: `searchtags`, `parent`, `parentCheck`, `isEnabled`, `parentSection`/`expandWith`.
 
 Example:
