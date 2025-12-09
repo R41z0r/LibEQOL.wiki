@@ -93,6 +93,29 @@ SettingsLib:CreateCheckboxDropdown(cat, {
 })
 ```
 
+### Checkbox + Slider (one row)
+[Docs: Settings Checkbox + Slider](settings-checkbox-slider)
+```lua
+SettingsLib:CreateCheckboxSlider(cat, {
+    key = "UseOpacity",
+    name = "Use custom opacity",
+    default = true,
+    get = function() return MyDB.useOpacity end,
+    set = function(v) MyDB.useOpacity = v end,
+    prefix = "MyAddon_",
+
+    sliderKey = "Opacity",
+    sliderName = "Opacity",
+    sliderMin = 0.1,
+    sliderMax = 1,
+    sliderStep = 0.05,
+    sliderDefault = 0.8,
+    sliderGet = function() return MyDB.opacity end,
+    sliderSet = function(v) MyDB.opacity = v end,
+    sliderFormatter = function(v) return string.format("%d%%", v * 100) end,
+})
+```
+
 ### Multi Dropdown
 Checkbox menu with summary text. Supports `parent`, `parentCheck`, and `isEnabled` like other controls. See [Settings Multi Dropdown](settings-multi-dropdown) for full notes.
 ```lua
