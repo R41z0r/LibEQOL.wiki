@@ -67,9 +67,29 @@ SettingsLib:CreateDropdown(cat, {
     get = function() return MyDB.profile end,
     set = function(value) MyDB.profile = value end,
     prefix = "MyAddon_",
-    parent = alerts,            -- optional: hide/disable with parent
-    parentCheck = function() return MyDB.enabled end,
-    isEnabled = function() return true end,
+	parent = alerts,            -- optional: hide/disable with parent
+	parentCheck = function() return MyDB.enabled end,
+	isEnabled = function() return true end,
+})
+```
+
+### Checkbox + Dropdown (one row)
+[Docs: Settings Checkbox + Dropdown](settings-checkbox-dropdown)
+```lua
+SettingsLib:CreateCheckboxDropdown(cat, {
+    key = "UseWhisperSound",
+    name = "Use custom whisper sound",
+    default = true,
+    get = function() return MyDB.useWhisperSound end,
+    set = function(v) MyDB.useWhisperSound = v end,
+    prefix = "MyAddon_",
+
+    dropdownKey = "WhisperSound",
+    dropdownName = "Whisper sound",
+    dropdownValues = { Bell = "Bell", Whisper = "Whisper" },
+    dropdownDefault = "Bell",
+    dropdownGet = function() return MyDB.whisperSound end,
+    dropdownSet = function(v) MyDB.whisperSound = v end,
 })
 ```
 
