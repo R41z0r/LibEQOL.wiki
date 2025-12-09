@@ -116,6 +116,23 @@ SettingsLib:CreateCheckboxSlider(cat, {
 })
 ```
 
+### Checkbox + Button (one row)
+[Docs: Settings Checkbox + Button](settings-checkbox-button)
+```lua
+SettingsLib:CreateCheckboxButton(cat, {
+    key = "EnablePurge",
+    name = "Enable purge cleanup",
+    default = false,
+    get = function() return MyDB.enablePurge end,
+    set = function(v) MyDB.enablePurge = v end,
+    prefix = "MyAddon_",
+
+    buttonText = "Run purge now",
+    buttonClick = function() MyAddon_RunPurge() end,
+    clickRequiresSet = true, -- button only active when checkbox is checked
+})
+```
+
 ### Multi Dropdown
 Checkbox menu with summary text. Supports `parent`, `parentCheck`, and `isEnabled` like other controls. See [Settings Multi Dropdown](settings-multi-dropdown) for full notes.
 ```lua
