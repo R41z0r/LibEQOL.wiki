@@ -6,15 +6,16 @@ Required:
 - `entries` – array of `{ key, label? }` (label falls back to `key`; `name` is ignored).
 - `getColor(key)` → `r, g, b[, a]` (alpha optional).
 - `setColor(key, r, g, b[, a])` to persist.
+- Optional ColorMixin helpers: `getColorMixin(key)` and/or `setColorMixin(key, CreateColor(...))`; `getDefaultColorMixin(key)` for reset. These take/return a `ColorMixin` (or `{ r, g, b, a }`). When provided, they are preferred over the numeric callbacks; numeric callbacks remain supported.
 
 Options:
 - `getDefaultColor(key)` → `r, g, b[, a]` for the reset target.
 - `parent`/`parentCheck` to gate visibility or enabling (parent is another initializer; `parentCheck` is a bool or function returning true to enable/show).
 - `isEnabled` (bool/function) for an extra enable rule; ignored when `parentCheck` is present.
 - `colorizeLabel = true` (alias `colorizeText`) to tint the row label with the current swatch color instead of the default font color.
-- `hasOpacity = true` to show the alpha slider and pass alpha through to `getColor`/`setColor`/`getDefaultColor`. Defaults to off. `ColorMixin` is still unsupported; use separate return values.
+- `hasOpacity = true` to show the alpha slider and pass alpha through to `getColor`/`setColor`/`getDefaultColor` (works with numeric or ColorMixin callbacks). Defaults to off.
 - `parentSection`/`expandWith` to inherit visibility from an expandable section.
-- Layout: `rowHeight` (default 20), `spacing` (default 10), `basePadding` (default 16), `height` (force a fixed height), `minHeight` (floor the auto height). Rows are measured dynamically from the number of entries.
+- Layout: `rowHeight` (default 20), `spacing` (default 10), `basePadding` (default 0), `height` (force a fixed height), `minHeight` (floor the auto height). Rows are measured dynamically from the number of entries.
 
 Example:
 ```lua
@@ -45,5 +46,35 @@ SettingsLib:CreateColorOverrides(category, {
     parent = parentInitializer, -- optional: hide/disable with another control
     parentCheck = function() return MyDB.enabled end,
     isEnabled = function() return not InCombatLockdown() end,
+})
+```
+
+Example (ColorMixin + alpha):
+```lua
+local colors = {
+    TITLE = CreateColor(0.2, 0.6, 1.0, 0.9),
+    BACKGROUND = CreateColor(0.05, 0.05, 0.05, 0.75),
+}
+
+SettingsLib:CreateColorOverrides(category, {
+    entries = {
+        { key = "TITLE", label = "Title" },
+        { key = "BACKGROUND", label = "Background" },
+    },
+    getColorMixin = function(key)
+        return colors[key] -- ColorMixin
+    end,
+    -- Numeric setter; mix and match is allowed. Alpha only when hasOpacity = true.
+    setColor = function(key, r, g, b, a)
+        colors[key] = CreateColor(r, g, b, a or 1)
+    end,
+    getDefaultColorMixin = function(key)
+        if key == "TITLE" then
+            return CreateColor(0.1, 0.4, 0.9, 1)
+        end
+        return CreateColor(0, 0, 0, 0.5)
+    end,
+    hasOpacity = true,
+    colorizeLabel = true,
 })
 ```
