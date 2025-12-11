@@ -31,9 +31,9 @@ Example:
     kind = EditMode.SettingType.DropdownColor,
     default = "DEFAULT",
     values = {
-        { text = "Default", isRadio = true },
-        { text = "Smooth",  isRadio = true },
-        { text = "Flat",    isRadio = true },
+        { text = "Default" },
+        { text = "Smooth" },
+        { text = "Flat" },
     },
     get = function(layout) return MyDB[layout].texture end,
     set = function(layout, value) MyDB[layout].texture = value end,
