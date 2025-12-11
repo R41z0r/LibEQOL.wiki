@@ -13,6 +13,7 @@ Options:
 - `setSelection(selectionMapOrArray)` if you want to receive the whole selection at once.
 - `summary(selectionMap, selectedLabels)` to override the summary text.
 - `hideSummary = true` to remove the summary line.
+- `height` (alias `menuHeight`) to force a scrollable menu for long lists.
 - `customText = "..."` (alias `customDefaultText`) to set a custom placeholder when no value is selected. If omitted, the field is empty.
 - `label` to override the row label text.
 - `defaultSelection` (map or array) to define the reset target; defaults to “empty selection” when omitted (reset uses this).
