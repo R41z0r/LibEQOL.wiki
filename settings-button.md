@@ -7,6 +7,7 @@ Custom action row using the Settings button template.
 ```lua
 SettingsLib:CreateButton(cat, {
     text = "Open advanced options",
+    label = "Hint text", -- optional label to the left of the button
     click = function() Settings.OpenToCategory("MyAddonAdvanced") end,
     desc = "Jump to advanced options.",
     searchtags = { "advanced" },

@@ -13,6 +13,8 @@ Options:
 - `desc`, `searchtags`.
 - `parent` / `parentCheck` to gate visibility/enabling (parent is another initializer; `parentCheck` is a bool or function returning true to enable/show).
 - `isEnabled` (bool/function) for an extra enable rule; ignored when `parentCheck` is present.
+- `customText` / `customDefaultText` to override the placeholder when no value is selected (defaults to empty to avoid “Custom”).
+- For long lists, use `CreateScrollDropdown` which supports `height`/`menuHeight` scrolling.
 - `notify` to call `Settings.NotifyUpdate(...)` on change.
   - Tags are auto-prefixed with your current prefix.
 - `parentSection`/`expandWith` to inherit visibility from an expandable section.

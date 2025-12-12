@@ -67,9 +67,84 @@ SettingsLib:CreateDropdown(cat, {
     get = function() return MyDB.profile end,
     set = function(value) MyDB.profile = value end,
     prefix = "MyAddon_",
-    parent = alerts,            -- optional: hide/disable with parent
-    parentCheck = function() return MyDB.enabled end,
-    isEnabled = function() return true end,
+	parent = alerts,            -- optional: hide/disable with parent
+	parentCheck = function() return MyDB.enabled end,
+	isEnabled = function() return true end,
+})
+```
+
+### Scroll Dropdown
+[Docs: Settings Scroll Dropdown](settings-scroll-dropdown)
+```lua
+SettingsLib:CreateScrollDropdown(cat, {
+    key = "Profile",
+    name = "Profile",
+    default = "Default",
+    values = { Default = "Default", Raid = "Raid", Solo = "Solo" },
+    height = 220, -- scrollable menu
+    get = function() return MyDB.profile end,
+    set = function(value) MyDB.profile = value end,
+    prefix = "MyAddon_",
+})
+```
+
+### Checkbox + Dropdown (one row)
+[Docs: Settings Checkbox + Dropdown](settings-checkbox-dropdown)
+```lua
+SettingsLib:CreateCheckboxDropdown(cat, {
+    key = "UseWhisperSound",
+    name = "Use custom whisper sound",
+    default = true,
+    get = function() return MyDB.useWhisperSound end,
+    set = function(v) MyDB.useWhisperSound = v end,
+    prefix = "MyAddon_",
+
+    dropdownKey = "WhisperSound",
+    dropdownName = "Whisper sound",
+    dropdownValues = { Bell = "Bell", Whisper = "Whisper" },
+    dropdownDefault = "Bell",
+    dropdownGet = function() return MyDB.whisperSound end,
+    dropdownSet = function(v) MyDB.whisperSound = v end,
+})
+```
+
+### Checkbox + Slider (one row)
+[Docs: Settings Checkbox + Slider](settings-checkbox-slider)
+```lua
+SettingsLib:CreateCheckboxSlider(cat, {
+    key = "UseOpacity",
+    name = "Use custom opacity",
+    default = true,
+    get = function() return MyDB.useOpacity end,
+    set = function(v) MyDB.useOpacity = v end,
+    prefix = "MyAddon_",
+
+    sliderKey = "Opacity",
+    sliderName = "Opacity",
+    sliderMin = 0.1,
+    sliderMax = 1,
+    sliderStep = 0.05,
+    sliderDefault = 0.8,
+    sliderGet = function() return MyDB.opacity end,
+    sliderSet = function(v) MyDB.opacity = v end,
+    sliderFormatter = function(v) return string.format("%d%%", v * 100) end,
+})
+```
+
+### Checkbox + Button (one row)
+[Docs: Settings Checkbox + Button](settings-checkbox-button)
+```lua
+SettingsLib:CreateCheckboxButton(cat, {
+    key = "EnablePurge",
+    name = "Enable purge cleanup",
+    default = false,
+    get = function() return MyDB.enablePurge end,
+    set = function(v) MyDB.enablePurge = v end,
+    prefix = "MyAddon_",
+
+    buttonText = "Run purge now",
+    buttonClick = function() MyAddon_RunPurge() end,
+    clickRequiresSet = true, -- button only active when checkbox is checked
 })
 ```
 

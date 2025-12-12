@@ -10,7 +10,7 @@ Required fields:
 - `set(layoutName, value)`
 
 Options:
-- `values = { { text = "Option", isRadio = true? }, ... }` (selection value is always `text`; `value` fields are ignored)
+- `values = { { text = "Option" }, ... }` (selection value is always `text`; `value` fields are ignored)
 - `generator(owner, rootDescription, data)` for fully custom menus
 - `height` to force a scrollable menu
 - `useOldStyle = true` to use the classic `WowStyle1DropdownTemplate` instead of the modern Settings dropdown
@@ -28,10 +28,10 @@ Example (radio list):
     kind = EditMode.SettingType.Dropdown,
     default = "UP",
     values = {
-        { text = "Up", isRadio = true },
-        { text = "Down", isRadio = true },
-        { text = "Left", isRadio = true },
-        { text = "Right", isRadio = true },
+        { text = "Up" },
+        { text = "Down" },
+        { text = "Left" },
+        { text = "Right" },
     },
     get = function(layout) return MyDB[layout].direction end,
     set = function(layout, value) MyDB[layout].direction = value end,
