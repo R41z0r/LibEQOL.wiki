@@ -73,6 +73,21 @@ SettingsLib:CreateDropdown(cat, {
 })
 ```
 
+### Scroll Dropdown
+[Docs: Settings Scroll Dropdown](settings-scroll-dropdown)
+```lua
+SettingsLib:CreateScrollDropdown(cat, {
+    key = "Profile",
+    name = "Profile",
+    default = "Default",
+    values = { Default = "Default", Raid = "Raid", Solo = "Solo" },
+    height = 220, -- scrollable menu
+    get = function() return MyDB.profile end,
+    set = function(value) MyDB.profile = value end,
+    prefix = "MyAddon_",
+})
+```
+
 ### Checkbox + Dropdown (one row)
 [Docs: Settings Checkbox + Dropdown](settings-checkbox-dropdown)
 ```lua

@@ -82,6 +82,18 @@ SettingsLib:CreateDropdown(cat, {
     set = function(value) MyDB.activeProfile = value end,
     prefix = PREFIX,
 })
+
+-- Scrollable dropdown for long lists
+SettingsLib:CreateScrollDropdown(cat, {
+    key = "ProfileScroll",
+    name = "Profile (scroll)",
+    default = "Default",
+    optionfunc = function() return MyDB.profiles end,
+    height = 220,
+    get = function() return MyDB.activeProfile end,
+    set = function(value) MyDB.activeProfile = value end,
+    prefix = PREFIX,
+})
 ```
 
 ## Keybind row
