@@ -1,6 +1,6 @@
 # Scroll Dropdown (Settings)
 
-Single-select dropdown with an opt-in scrollable menu for long option lists. Uses the `LibEQOL_ScrollDropdownTemplate` mixin.
+Single-select dropdown with an opt-in scrollable menu for long option lists. Uses the `LibEQOL_ScrollDropdownMixin`.
 
 Required:
 - `key`, `name` (or `text`)
@@ -31,4 +31,3 @@ SettingsLib:CreateScrollDropdown(cat, {
     prefix = "MyAddon_",
 })
 ```
-

@@ -4,7 +4,7 @@ Helpers for the Blizzard Settings UI. `LibEQOLSettingsMode-1.0` registers catego
 
 - **When to use:** You want to add options to the Settings UI (not the Edit Mode frame). Pairs well with the Edit Mode module but is completely independent.
 - **Requirements:** Retail WoW 10.0+, `LibStub`. Ship `LibEQOL` as a standalone addon or embedded under `libs/`. Pass `prefix` or `variable` on every Settings-backed control (or call `SetVariablePrefix` once — deprecated) or registration will error.
-- **Highlights:** category/subcategory registration, per-addon prefixes for proxy settings, built-in widgets (checkbox, slider, dropdown, multi dropdown, sound dropdown, color overrides panel, buttons, keybinds), composites (checkbox+dropdown, checkbox+slider, checkbox+button), search tags, parent gating, `notify` hooks, and optional "New" badges via a resolver.
+- **Highlights:** category/subcategory registration, per-addon prefixes for proxy settings, built-in widgets (checkbox, slider, dropdown, scroll dropdown, multi dropdown, sound dropdown, color overrides panel, buttons, keybinds), composites (checkbox+dropdown, checkbox+slider, checkbox+button), search tags, parent gating, `notify` hooks, and optional "New" badges via a resolver.
 - **Composite:** Checkbox+Dropdown row helper (uses Blizzard’s combined template).
 - **Entry point:** `local SettingsLib = LibStub("LibEQOLSettingsMode-1.0")` (also exposed via `LibEQOL.SettingsMode` if the umbrella is loaded).
 - **Embedding tip:** To avoid “Deferred XML Node … already exists” when multiple addons embed the lib, the packager suffixes template names with `@project-abbreviated-hash@` (BigWigs packager replaces this automatically). No manual action needed when you ship the packaged zip.

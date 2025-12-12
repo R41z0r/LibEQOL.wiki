@@ -1,6 +1,6 @@
 # Multi Dropdown (Settings)
 
-Checkbox-style dropdown with a summary line underneath. Uses the `LibEQOL_MultiDropdownTemplate` mixin.
+Checkbox-style dropdown with a summary line underneath. Uses the `LibEQOL_MultiDropdownMixin`.
 
 Required:
 - `key`, `name` (or `text`)
