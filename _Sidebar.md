@@ -3,6 +3,7 @@
   - [Getting started](getting-started)
   - [API](api)
   - Widgets
+    - [Frame](frame)
     - [Checkbox](checkbox)
     - [Checkbox + Color](checkbox-color)
     - [Collapsible](collapsible)

@@ -22,6 +22,13 @@ EditMode:AddFrame(MyFrame, function(frame, layoutName, point, x, y)
     frame:SetPoint(point, UIParent, point, x, y)
 end, { point = "CENTER", x = 0, y = 0 })
 ```
+Set `MyFrame.editModeName = "My Overlay"` to change the label in the Edit Mode list / overlap menu. The `defaultPosition` table also accepts flags to gate drag, show the overlay eye-button, and hide reset buttons—see the quick reference below or the [Frame widget](frame) page for the full list.
+
+Common flags on `defaultPosition` (all optional):
+- `allowDrag`/`dragEnabled` = `true`/`false` or `function(layoutName, layoutIndex)` to gate dragging + keyboard nudging.
+- `enableOverlayToggle`/`overlayToggleEnabled` = `true` to show the eye-button that hides the selection label/overlay.
+- `showReset = false` to hide the "Reset Position" button; `showSettingsReset = false` to hide the Settings reset button for that frame.
+- `collapseExclusive`/`exclusiveCollapse` = `true` to make collapsible headers under this frame’s settings exclusive.
 
 ## Add settings rows
 ```lua
@@ -69,6 +76,8 @@ end)
 - Per-frame flags (set on the `defaultPosition` table passed to `AddFrame`, or via the setter APIs later):
   - Overlay toggle: `enableOverlayToggle = true` (alias `overlayToggleEnabled = true`) or `EditMode:SetFrameOverlayToggleEnabled(frame, true)`.
   - Drag/nudge: `allowDrag`/`dragEnabled` = boolean or `function(layoutName, layoutIndex)`, or `EditMode:SetFrameDragEnabled(frame, value)`.
+  - Reset buttons: `showReset = false` hides the "Reset Position" button; `showSettingsReset = false` hides the Settings reset button for that frame. Runtime: `SetFrameResetVisible` / `SetFrameSettingsResetVisible`.
   - Exclusive collapsibles: `collapseExclusive = true` (alias `exclusiveCollapse = true`), or `EditMode:SetFrameCollapseExclusive(frame, true)`.
+- Need more detail? See the [Frame widget](frame) page for the full surface area.
 - See `examples/EditModeExamples.lua` (https://raw.githubusercontent.com/R41z0r/LibEQOL/main/examples/EditModeExamples.lua) or `docs/overlay-toggle-example.lua` for working examples (overlay toggle, drag predicate, collapse-exclusive). GIF: https://raw.githubusercontent.com/wiki/R41z0r/LibEQOL/assets/widgets/frames/example-hideoverlay.gif
 - Arrow keys nudge the selected frame (Shift for larger steps) while Edit Mode is active.
