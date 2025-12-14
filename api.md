@@ -1,9 +1,10 @@
 # Edit Mode API reference
 
 ## Core
-- `AddFrame(frame, callback, defaultPosition)` – registers a frame for Edit Mode. `callback(frame, layoutName, point, x, y)` runs on move/reset; anchors stay relative to the frame’s current parent (or its existing relative frame when nudging). `defaultPosition` defaults to `{ point = "CENTER", x = 0, y = 0 }` relative to the parent. Opt-in overlay/label toggle via `defaultPosition.enableOverlayToggle = true` (alias `overlayToggleEnabled = true`). Control drag via `defaultPosition.allowDrag`/`dragEnabled` (boolean or `function(layoutName, layoutIndex)`).
+- `AddFrame(frame, callback, defaultPosition)` – registers a frame for Edit Mode. `callback(frame, layoutName, point, x, y)` runs on move/reset; anchors stay relative to the frame’s current parent (or its existing relative frame when nudging). `defaultPosition` defaults to `{ point = "CENTER", x = 0, y = 0 }` relative to the parent. Opt-in overlay/label toggle via `defaultPosition.enableOverlayToggle = true` (alias `overlayToggleEnabled = true`). Control drag via `defaultPosition.allowDrag`/`dragEnabled` (boolean or `function(layoutName, layoutIndex)`). Control built-ins via `defaultPosition.showReset = false` (hide Reset Position) and `defaultPosition.showSettingsReset = false` (hide Settings Reset).
 - `GetFrameDefaultPosition(frame)` – returns the default position for a registered frame.
 - `SetFrameResetVisible(frame, showReset)` – hide or re-show the automatic "Reset Position" button.
+- `SetFrameSettingsResetVisible(frame, showReset)` – hide or re-show the Settings-side "Reset to Default" button for that frame.
 - `SetFrameOverlayToggleEnabled(frame, enabled)` – allow or hide the eye-button that toggles the selection label/overlay; default is disabled until you opt-in.
 - `SetFrameDragEnabled(frame, enabledOrPredicate)` – allow/deny drag + keyboard nudging; accepts boolean or `function(layoutName, layoutIndex)`; `nil` clears the override.
 - `SetFrameCollapseExclusive(frame, enabled)` – when enabled, expanding one collapsible header on that frame will collapse the others. `defaultPosition.collapseExclusive` / `exclusiveCollapse` does the same at registration time.
