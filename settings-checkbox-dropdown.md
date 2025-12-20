@@ -30,6 +30,8 @@ Shared options:
 - `parentSection`/`expandWith` to inherit visibility from an expandable section.
 - `notify` (checkbox) and `dropdownNotify` (dropdown) to call `Settings.NotifyUpdate(...)` on change. Tags are auto-prefixed with your current prefix.
 
+Returns `(initializer, checkboxSetting, dropdownSetting)`.
+
 Example:
 ```lua
 local alerts = SettingsLib:CreateCheckboxDropdown(cat, {
@@ -51,5 +53,73 @@ local alerts = SettingsLib:CreateCheckboxDropdown(cat, {
     dropdownSet = function(v) MyDB.whisperSound = v end,
     dropdownDesc = "Select the sound played on incoming whispers.",
     dropdownOrder = { "Bell", "Whisper", "RaidWarning" },
+})
+```
+
+Parenting other controls:
+- Blizzard’s `SettingsCheckboxDropdownControlTemplate` does **not** implement `GetSetting` yet, so child rows cannot use it as a `parent` until you supply that method yourself.
+- Override `GetSetting` to return the checkbox setting (second return value), or build a tiny proxy initializer that exposes `GetSetting`.
+
+```lua
+-- Capture the checkbox setting so it can drive child rows
+local alerts, cbSetting = SettingsLib:CreateCheckboxDropdown(cat, {
+    key = "UseWhisperSound",
+    name = "Use custom whisper sound",
+    default = true,
+    get = function() return addon.variables.testData or false end,
+    set = function(v) addon.variables.testData = v end,
+    desc = "Enable a custom sound for whispers.",
+    prefix = "MyAddon_",
+
+    dropdownKey = "WhisperSound",
+    dropdownName = "Whisper sound",
+    dropdownValues = { Bell = "Bell", Whisper = "Whisper", RaidWarning = "Raid Warning" },
+    dropdownDefault = "Bell",
+    dropdownGet = function() return "Bell" end,
+    dropdownSet = function(v) end,
+    dropdownDesc = "Select the sound played on incoming whispers.",
+    dropdownOrder = { "Bell", "Whisper", "RaidWarning" },
+})
+
+-- Required until Blizzard adds GetSetting to the template
+alerts.GetSetting = function(self)
+    return self.data.cbSetting or cbSetting
+end
+
+-- Now other rows can depend on the checkbox+dropdown initializer
+SettingsLib:CreateSlider(cat, {
+    key = "Opacity",
+    name = "Opacity",
+    min = 0.1,
+    max = 1,
+    step = 0.05,
+    default = 1,
+    get = function() return addon.variables.testDataSlider or 0.5 end,
+    set = function(value) addon.variables.testDataSlider = value end,
+    formatter = function(value) return string.format("%d%%", value * 100) end,
+    prefix = "MyAddon_",
+    parent = alerts,
+    parentCheck = function() return cbSetting:GetValue() == true end,
+})
+
+-- Alternative: build a minimal proxy instead of mutating the initializer
+local fakeInitializer = {
+    GetSetting = function()
+        return cbSetting
+    end,
+}
+SettingsLib:CreateSlider(cat, {
+    key = "Opacity",
+    name = "Opacity",
+    min = 0.1,
+    max = 1,
+    step = 0.05,
+    default = 1,
+    get = function() return addon.variables.testDataSlider or 0.5 end,
+    set = function(value) addon.variables.testDataSlider = value end,
+    formatter = function(value) return string.format("%d%%", value * 100) end,
+    prefix = "MyAddon_",
+    parent = fakeInitializer,
+    parentCheck = function() return cbSetting:GetValue() == true end,
 })
 ```
