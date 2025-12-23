@@ -19,6 +19,7 @@ Options:
   - Tags are auto-prefixed with your current prefix.
 - `parentSection`/`expandWith` to inherit visibility from an expandable section.
 - For map-style `values`, you can pass `order = { "Key1", "Key2", ... }` alongside the data; any remaining entries are appended afterward.
+- Per-option tooltip and flags: when a `values` entry is a table, `tooltip` (or `desc`/`description`) is shown as a subtooltip in the control tooltip. Fields like `disabled`, `warning`, `recommend`, and `onEnter` are forwarded as well.
 
 Example (static list):
 ```lua

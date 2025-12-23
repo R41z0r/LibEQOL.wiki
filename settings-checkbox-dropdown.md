@@ -21,6 +21,7 @@ Dropdown fields:
 - `dropdownValues`/`dropdownOptions` (map or array) or `dropdownOptionfunc` (called once at init).
 - `dropdownOrder` to order map-style values.
 - `dropdownDesc`/`dropdownTooltip` for the dropdown tooltip.
+- Per-option tooltip and flags: for `dropdownValues`/`dropdownOptions`, table entries may include `tooltip` (or `desc`/`description`) plus `disabled`, `warning`, `recommend`, and `onEnter` (forwarded to Blizzard's option handling).
 - `dropdownSelectionText(value, optionData?)` to override the selection text renderer. Receives the option’s `value` (first arg) and the raw option table as second arg.
 
 Shared options:

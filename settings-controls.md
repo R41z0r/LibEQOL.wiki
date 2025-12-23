@@ -237,6 +237,7 @@ SettingsLib:CreateSoundDropdown(cat, {
 
 ## Notes
 - `values` tables can be arrays (`{ { text = "...", value = "Key" }, ... }`) or key/value maps (`{ VALUE = "Label", ... }`); plain strings/numbers are accepted.
+- Option tables may include `tooltip` (or `desc`/`description`) plus `disabled`, `warning`, `recommend`, and `onEnter` for Blizzard-style option handling and subtooltips.
 - `optionfunc` may return the values table dynamically.
 - `varType` defaults based on the `default` type (number/boolean/string).
 - Sliders support `formatter(value)` for the right-hand label.
