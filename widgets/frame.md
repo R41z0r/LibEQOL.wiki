@@ -18,6 +18,10 @@ end, {
     enableOverlayToggle = true,              -- show the eye-button to hide the label/overlay
     showReset = false,                       -- hide "Reset Position" button
     showSettingsReset = false,               -- hide Settings reset button for this frame
+    settingsSpacing = 1,                     -- vertical gap between settings rows
+    sliderHeight = 28,                       -- slider row height
+    dropdownHeight = 28,                     -- dropdown row height
+    dividerHeight = 12,                      -- divider row height
 })
 ```
 
@@ -31,6 +35,17 @@ end, {
 - `showReset` – hide/show the built-in "Reset Position" button (default `true`).
 - `showSettingsReset` – hide/show the Settings-side "Reset to Default" button (default `true`).
 - `collapseExclusive` / `exclusiveCollapse` – make collapsible headers under this frame’s settings exclusive (expanding one collapses the others).
+- `settingsSpacing` – vertical gap between settings rows (default `2`).
+- `sliderHeight` – row height for slider settings (default `32`).
+- `dropdownHeight` – row height for dropdown rows (default `32`).
+- `multiDropdownHeight` – row height for multi dropdown rows without summary (default `32`).
+- `multiDropdownSummaryHeight` – row height for multi dropdown rows with summary (default `48`).
+- `checkboxHeight` – row height for checkbox rows (default `32`).
+- `colorHeight` – row height for color rows (default `32`).
+- `checkboxColorHeight` – row height for checkbox + color rows (default `32`).
+- `dropdownColorHeight` – row height for dropdown + color rows (default `32`).
+- `dividerHeight` – row height for divider rows (default `16`).
+- `collapsibleHeight` – row height for collapsible headers (default `24`).
 
 ## Runtime toggles
 - Drag: `EditMode:SetFrameDragEnabled(frame, value)`
