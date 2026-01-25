@@ -18,6 +18,163 @@
 - `internal:RefreshSettingValues(targetSettings?)` – re-runs `Setup` on visible rows so their displayed values match changes you applied in another setting’s `set(...)`. Optionally pass a table of setting row tables to refresh only those rows; by default all visible rows refresh.
 - Settings rows support `tooltip = "..."` to show a GameTooltip on hover.
 
+## Edit Mode manager toggle panel
+Adds a simple checkbox list under `EditModeManagerFrame` to show/hide addon frames (or anything you want).
+
+- `AddManagerToggle(data)` / `AddManagerCheckbox(data)` – registers a checkbox row in the manager panel.
+- `AddManagerCategory(data)` – registers a category header with optional sorting.
+- `RemoveManagerToggle(id)` – removes a row and forgets its saved state.
+- `RefreshManagerToggles()` – rebuilds the list + current values (use after mutating toggle specs).
+- `SetManagerTogglePanelMaxHeight(height)` – clamp panel height before the scrollbar appears.
+
+### Toggle schema
+Minimal fields:
+- `id` (string, required) – unique id. If omitted, `label` is used.
+- `label` (string, required) – visible text.
+- `frames` or `frame` – a frame, global name (string), or a list of them. A function is also accepted and should return any of the above.
+- `category` – string (e.g. `"Enhance QoL"` or a category id) or a table `{ id, label, sort }`. If the string matches an existing category id, its label/sort are reused; otherwise a new category with that label is created. If omitted, the row goes into the default "Other" category.
+
+Optional fields:
+- `get(layoutName, layoutIndex)` – returns `true/false` for current value (e.g. from saved variables).
+- `set(layoutName, value, layoutIndex)` – applies the new value. Return `false` to reject the toggle.
+- `isEnabled(layoutName, layoutIndex)` / `disabled(layoutName, layoutIndex)` – enable/disable the checkbox.
+- `default` – initial value if no saved state exists.
+- `applyDefault` – set to `false` to prevent the default from being applied immediately.
+- `allowInCombat` – set to `true` to allow toggling while in combat (default is disabled in combat).
+
+### Notes
+- If you omit `id`, the `label` becomes the internal id (use that same string with `RemoveManagerToggle`).
+- Categories disappear automatically once they have no visible toggles.
+
+### Category schema
+- `label` (string, required) – visible header text.
+- `id` (string, optional) – internal key; defaults to `label`.
+- `sort` (optional) – `"label"` or a comparator `function(a, b)`. The comparator receives entries `{ id, label, data, order }`.
+
+### Example
+```lua
+EditMode:AddManagerCheckbox({
+  id = "MyAddon_All",
+  label = "My Addon (alles)",
+  category = { id = "EnhanceQoL", label = "Enhance QoL", sort = "label" },
+  frames = { MyFrame, MyOtherFrame },
+})
+```
+
+### More examples
+Basic toggle (label becomes id):
+```lua
+EditMode:AddManagerCheckbox({
+  label = "Player Frame",
+  frames = PlayerFrame,
+})
+```
+
+Multiple frames at once:
+```lua
+EditMode:AddManagerCheckbox({
+  id = "EQOL_All",
+  label = "Enhance QoL (all)",
+  frames = { MyFrame, MyOtherFrame, MyThirdFrame },
+})
+```
+
+Category by string (auto-creates category with same label):
+```lua
+EditMode:AddManagerCheckbox({
+  label = "Focus Frame",
+  category = "Enhance QoL",
+  frames = FocusFrame,
+})
+```
+
+Category by id (label/sort defined earlier):
+```lua
+EditMode:AddManagerCategory({
+  id = "EQOL",
+  label = "Enhance QoL",
+  sort = "label",
+})
+
+EditMode:AddManagerCheckbox({
+  label = "Pet Frame",
+  category = "EQOL", -- uses existing label/sort
+  frames = PetFrame,
+})
+```
+
+Category + label sort:
+```lua
+EditMode:AddManagerCategory({
+  label = "Enhance QoL",
+  sort = "label",
+})
+
+EditMode:AddManagerCheckbox({
+  id = "EQOL_Target",
+  label = "Target Frame",
+  category = "Enhance QoL",
+  frames = TargetFrame,
+})
+```
+
+Custom sort comparator:
+```lua
+EditMode:AddManagerCategory({
+  id = "EQOL",
+  label = "Enhance QoL",
+  sort = function(a, b)
+    return (a.order or 0) < (b.order or 0) -- keep original registration order
+  end,
+})
+```
+
+Stored state (SavedVariables):
+```lua
+EditMode:AddManagerCheckbox({
+  id = "EQOL_Player",
+  label = "Player Frame",
+  category = "Enhance QoL",
+  get = function()
+    return not MyDB.hidePlayerFrame
+  end,
+  set = function(_, value)
+    MyDB.hidePlayerFrame = not value
+    PlayerFrame:SetShown(value)
+  end,
+})
+```
+
+Allow toggling in combat:
+```lua
+EditMode:AddManagerCheckbox({
+  label = "Small Helper Frame",
+  frames = MyHelperFrame,
+  allowInCombat = true,
+})
+```
+
+Default state without applying immediately:
+```lua
+EditMode:AddManagerCheckbox({
+  label = "Debug Overlay",
+  frames = MyDebugFrame,
+  default = false,
+  applyDefault = false,
+})
+```
+
+Remove a toggle (use id or label if id omitted):
+```lua
+EditMode:RemoveManagerToggle("Player Frame")
+EditMode:RemoveManagerToggle("EQOL_Player")
+```
+
+After changing data on existing toggles:
+```lua
+EditMode:RefreshManagerToggles()
+```
+
 ## Callbacks
 - `RegisterCallback(event, callback)` – `event` is `"enter"`, `"exit"`, `"layout"`, `"layoutadded"`, `"layoutdeleted"`, `"layoutrenamed"`, `"layoutduplicate"`, or `"spec"`.
   - `layout` callback receives `(layoutName, layoutIndex)`.
