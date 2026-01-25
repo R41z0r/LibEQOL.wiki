@@ -5,7 +5,7 @@
 - `GetFrameDefaultPosition(frame)` – returns the default position for a registered frame.
 - `SetFrameResetVisible(frame, showReset)` – hide or re-show the automatic "Reset Position" button.
 - `SetFrameSettingsResetVisible(frame, showReset)` – hide or re-show the Settings-side "Reset to Default" button for that frame.
-- `SetFrameSettingsMaxHeight(frame, height)` – set a max height (in pixels) for the settings list; `nil` clears the override.
+- `SetFrameSettingsMaxHeight(frame, height)` – set a max height (in pixels) for the settings list only (the button bar is excluded); `nil` clears the override.
 - `SetFrameOverlayToggleEnabled(frame, enabled)` – allow or hide the eye-button that toggles the selection label/overlay; default is disabled until you opt-in.
 - `SetFrameDragEnabled(frame, enabledOrPredicate)` – allow/deny drag + keyboard nudging; accepts boolean or `function(layoutName, layoutIndex)`; `nil` clears the override.
 - `SetFrameCollapseExclusive(frame, enabled)` – when enabled, expanding one collapsible header on that frame will collapse the others. `defaultPosition.collapseExclusive` / `exclusiveCollapse` does the same at registration time.

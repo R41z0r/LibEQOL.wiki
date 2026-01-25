@@ -16,6 +16,7 @@ Options:
 - `height` (alias `menuHeight`) to force a scrollable menu when you have many entries.
 - `generator(owner, rootDescription, data)` to build a fully custom menu (scrolling still applies when `height` is set).
 - `callback(value, option)` fires after selecting an entry (receives the selected value and option table).
+- `order = { "KEY1", "KEY2", ... }` on map-style `values`; any keys not listed appear afterward.
 - `notify` to call `Settings.NotifyUpdate(...)` on change.
 - Per-option tooltip and flags: when a `values` entry is a table, `tooltip` (or `desc`/`description`) is shown as a subtooltip in the control tooltip. Fields like `disabled`, `warning`, `recommend`, and `onEnter` are forwarded as well.
 

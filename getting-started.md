@@ -29,7 +29,7 @@ Common flags on `defaultPosition` (all optional):
 - `enableOverlayToggle`/`overlayToggleEnabled` = `true` to show the eye-button that hides the selection label/overlay.
 - `showReset = false` to hide the "Reset Position" button; `showSettingsReset = false` to hide the Settings reset button for that frame.
 - `collapseExclusive`/`exclusiveCollapse` = `true` to make collapsible headers under this frame’s settings exclusive.
-- `settingsMaxHeight`/`maxSettingsHeight` = number to cap the settings list height (scrolls when needed).
+- `settingsMaxHeight`/`maxSettingsHeight` = number to cap the settings list height (scrolls when needed; the button bar below is not included).
 
 ## Add settings rows
 ```lua
@@ -78,7 +78,7 @@ end)
   - Overlay toggle: `enableOverlayToggle = true` (alias `overlayToggleEnabled = true`) or `EditMode:SetFrameOverlayToggleEnabled(frame, true)`.
   - Drag/nudge: `allowDrag`/`dragEnabled` = boolean or `function(layoutName, layoutIndex)`, or `EditMode:SetFrameDragEnabled(frame, value)`.
   - Reset buttons: `showReset = false` hides the "Reset Position" button; `showSettingsReset = false` hides the Settings reset button for that frame. Runtime: `SetFrameResetVisible` / `SetFrameSettingsResetVisible`.
-  - Settings list height: `settingsMaxHeight`/`maxSettingsHeight` or runtime `SetFrameSettingsMaxHeight`.
+  - Settings list height: `settingsMaxHeight`/`maxSettingsHeight` or runtime `SetFrameSettingsMaxHeight` (caps the list only; button bar is excluded).
   - Exclusive collapsibles: `collapseExclusive = true` (alias `exclusiveCollapse = true`), or `EditMode:SetFrameCollapseExclusive(frame, true)`.
   - Settings layout: `settingsSpacing`, `settingsMaxHeight`, `sliderHeight`, `dropdownHeight`, `multiDropdownHeight`, `multiDropdownSummaryHeight`, `checkboxHeight`, `colorHeight`, `checkboxColorHeight`, `dropdownColorHeight`, `dividerHeight`, `collapsibleHeight`.
 - Need more detail? See the [Frame widget](frame) page for the full surface area.

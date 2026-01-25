@@ -19,7 +19,7 @@ end, {
     showReset = false,                       -- hide "Reset Position" button
     showSettingsReset = false,               -- hide Settings reset button for this frame
     settingsSpacing = 1,                     -- vertical gap between settings rows
-    settingsMaxHeight = 240,                 -- cap settings list height (scrolls if needed)
+    settingsMaxHeight = 240,                 -- cap settings list height (scrolls if needed; buttons below are not included)
     sliderHeight = 28,                       -- slider row height
     dropdownHeight = 28,                     -- dropdown row height
     dividerHeight = 12,                      -- divider row height
@@ -37,7 +37,7 @@ end, {
 - `showSettingsReset` – hide/show the Settings-side "Reset to Default" button (default `true`).
 - `collapseExclusive` / `exclusiveCollapse` – make collapsible headers under this frame’s settings exclusive (expanding one collapses the others).
 - `settingsSpacing` – vertical gap between settings rows (default `2`).
-- `settingsMaxHeight` / `maxSettingsHeight` – cap the settings list height (scrolls when content exceeds this; default unlimited).
+- `settingsMaxHeight` / `maxSettingsHeight` – cap the settings list height (scrolls when content exceeds this; default unlimited). The cap applies to the list only and ignores the button bar below.
 - `sliderHeight` – row height for slider settings (default `32`).
 - `dropdownHeight` – row height for dropdown rows (default `32`).
 - `multiDropdownHeight` – row height for multi dropdown rows without summary (default `32`).
