@@ -80,7 +80,7 @@ end)
   - Reset buttons: `showReset = false` hides the "Reset Position" button; `showSettingsReset = false` hides the Settings reset button for that frame. Runtime: `SetFrameResetVisible` / `SetFrameSettingsResetVisible`.
   - Settings list height: `settingsMaxHeight`/`maxSettingsHeight` or runtime `SetFrameSettingsMaxHeight` (caps the list only; button bar is excluded).
   - Exclusive collapsibles: `collapseExclusive = true` (alias `exclusiveCollapse = true`), or `EditMode:SetFrameCollapseExclusive(frame, true)`.
-  - Settings layout: `settingsSpacing`, `settingsMaxHeight`, `sliderHeight`, `dropdownHeight`, `multiDropdownHeight`, `multiDropdownSummaryHeight`, `checkboxHeight`, `colorHeight`, `checkboxColorHeight`, `dropdownColorHeight`, `dividerHeight`, `collapsibleHeight`.
+  - Settings layout: `settingsSpacing`, `settingsMaxHeight`, `sliderHeight`, `dropdownHeight`, `multiDropdownHeight`, `multiDropdownSummaryHeight`, `checkboxHeight`, `colorHeight`, `checkboxColorHeight`, `dropdownColorHeight`, `inputHeight`, `dividerHeight`, `collapsibleHeight`.
 - Need more detail? See the [Frame widget](frame) page for the full surface area.
 - See `examples/EditModeExamples.lua` (https://raw.githubusercontent.com/R41z0r/LibEQOL/main/examples/EditModeExamples.lua) or `docs/overlay-toggle-example.lua` for working examples (overlay toggle, drag predicate, collapse-exclusive). GIF: https://raw.githubusercontent.com/wiki/R41z0r/LibEQOL/assets/widgets/frames/example-hideoverlay.gif
 - Arrow keys nudge the selected frame (Shift for larger steps) while Edit Mode is active.

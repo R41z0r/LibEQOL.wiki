@@ -58,6 +58,19 @@ SettingsLib:CreateSoundDropdown(cat, {
     prefix = PREFIX,
 })
 
+-- Input (export string)
+SettingsLib:CreateInput(cat, {
+    key = "ExportString",
+    name = "Export string",
+    get = function() return MyDB.exportString end,
+    set = function(value) MyDB.exportString = value end,
+    readOnly = true,
+    selectAllOnFocus = true,
+    multiline = true,
+    multilineHeight = 80,
+    prefix = PREFIX,
+})
+
 -- Extra button
 SettingsLib:CreateButton(cat, {
     text = "Open advanced options",

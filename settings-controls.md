@@ -54,6 +54,22 @@ SettingsLib:CreateSlider(cat, {
 })
 ```
 
+### Input
+[Docs: Settings Input](settings-input)
+```lua
+SettingsLib:CreateInput(cat, {
+    key = "ExportString",
+    name = "Export string",
+    get = function() return MyDB.exportString end,
+    set = function(value) MyDB.exportString = value end,
+    readOnly = true,
+    selectAllOnFocus = true,
+    multiline = true,
+    multilineHeight = 80,
+    prefix = "MyAddon_",
+})
+```
+
 ### Dropdown
 [Docs: Settings Dropdown](settings-dropdown)
 ```lua

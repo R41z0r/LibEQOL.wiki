@@ -13,6 +13,7 @@
     - [Dropdown + Color](dropdown-color)
     - [Multi Dropdown](multi-dropdown)
     - [Slider](slider)
+    - [Input](input)
   - Examples
     - [EditModeExamples.lua](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOL/EditModeExamples.lua)
     - [Overlay toggle + drag predicate + collapse-exclusive](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOL/overlay-toggle-example.lua)
@@ -28,6 +29,7 @@
     - [Checkbox + Slider](settings-checkbox-slider)
     - [Color Overrides](settings-color-overrides)
     - [Dropdown](settings-dropdown)
+    - [Input](settings-input)
     - [Keybind](settings-keybind)
     - [Multi Dropdown](settings-multi-dropdown)
     - [Scroll Dropdown](settings-scroll-dropdown)

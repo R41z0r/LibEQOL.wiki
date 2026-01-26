@@ -1,7 +1,7 @@
 # Edit Mode API reference
 
 ## Core
-- `AddFrame(frame, callback, defaultPosition)` – registers a frame for Edit Mode. `callback(frame, layoutName, point, x, y)` runs on move/reset; anchors stay relative to the frame’s current parent (or its existing relative frame when nudging). `defaultPosition` defaults to `{ point = "CENTER", x = 0, y = 0 }` relative to the parent. Opt-in overlay/label toggle via `defaultPosition.enableOverlayToggle = true` (alias `overlayToggleEnabled = true`). Control drag via `defaultPosition.allowDrag`/`dragEnabled` (boolean or `function(layoutName, layoutIndex)`). Control built-ins via `defaultPosition.showReset = false` (hide Reset Position) and `defaultPosition.showSettingsReset = false` (hide Settings Reset). Settings layout overrides: `defaultPosition.settingsSpacing`, `defaultPosition.settingsMaxHeight` (alias `defaultPosition.maxSettingsHeight`), `defaultPosition.sliderHeight`, `defaultPosition.dropdownHeight`, `defaultPosition.multiDropdownHeight`, `defaultPosition.multiDropdownSummaryHeight`, `defaultPosition.checkboxHeight`, `defaultPosition.colorHeight`, `defaultPosition.checkboxColorHeight`, `defaultPosition.dropdownColorHeight`, `defaultPosition.dividerHeight`, `defaultPosition.collapsibleHeight`.
+- `AddFrame(frame, callback, defaultPosition)` – registers a frame for Edit Mode. `callback(frame, layoutName, point, x, y)` runs on move/reset; anchors stay relative to the frame’s current parent (or its existing relative frame when nudging). `defaultPosition` defaults to `{ point = "CENTER", x = 0, y = 0 }` relative to the parent. Opt-in overlay/label toggle via `defaultPosition.enableOverlayToggle = true` (alias `overlayToggleEnabled = true`). Control drag via `defaultPosition.allowDrag`/`dragEnabled` (boolean or `function(layoutName, layoutIndex)`). Control built-ins via `defaultPosition.showReset = false` (hide Reset Position) and `defaultPosition.showSettingsReset = false` (hide Settings Reset). Settings layout overrides: `defaultPosition.settingsSpacing`, `defaultPosition.settingsMaxHeight` (alias `defaultPosition.maxSettingsHeight`), `defaultPosition.sliderHeight`, `defaultPosition.dropdownHeight`, `defaultPosition.multiDropdownHeight`, `defaultPosition.multiDropdownSummaryHeight`, `defaultPosition.checkboxHeight`, `defaultPosition.colorHeight`, `defaultPosition.checkboxColorHeight`, `defaultPosition.dropdownColorHeight`, `defaultPosition.inputHeight`, `defaultPosition.dividerHeight`, `defaultPosition.collapsibleHeight`.
 - `GetFrameDefaultPosition(frame)` – returns the default position for a registered frame.
 - `SetFrameResetVisible(frame, showReset)` – hide or re-show the automatic "Reset Position" button.
 - `SetFrameSettingsResetVisible(frame, showReset)` – hide or re-show the Settings-side "Reset to Default" button for that frame.
@@ -194,6 +194,7 @@ Available via `EditMode.SettingType`:
 - `Dropdown`
 - `MultiDropdown`
 - `Slider`
+- `Input`
 - `Color`
 - `CheckboxColor`
 - `DropdownColor`
