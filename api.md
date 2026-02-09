@@ -180,7 +180,7 @@ EditMode:RefreshManagerToggles()
   - `layout` callback receives `(layoutName, layoutIndex)`.
   - `layoutadded` receives `(addedLayoutIndex, activateNewLayout, isLayoutImported, layoutType, layoutName)`; `activateNewLayout=true` means the new layout was activated immediately; `isLayoutImported=true` distinguishes imports from copy/new; `layoutType` is `Enum.EditModeLayoutType`.
   - `layoutdeleted` receives `(deletedLayoutIndex, deletedLayoutName)`; the name is pulled from the cached snapshot before refreshing layouts from the API.
-  - `layoutrenamed` receives `(oldName, newName, layoutIndex)` where `layoutIndex` is the UI index (custom layouts are offset by +2).
+  - `layoutrenamed` receives `(oldName, newName, layoutIndex)` where `layoutIndex` is the UI index (custom layouts are offset by +2); this only fires for actual rename operations, not for index shifts caused by deleting a layout.
   - `layoutduplicate` receives `(addedLayoutIndex, duplicateIndices, isLayoutImported, layoutType, layoutName)` when the added layout matches existing ones (uses `C_EditMode.ConvertLayoutInfoToString`; indices are UI indices, i.e. offset by +2 relative to `GetLayouts().layouts`; the name is the new layout’s name once, not per duplicate).
   - `spec` receives `(specIndex)` from `GetSpecialization()` (or nil if unavailable).
 - `GetActiveLayoutName()` – returns the active Edit Mode layout.
