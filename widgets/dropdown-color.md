@@ -13,15 +13,17 @@ Required fields:
   - `colorDefault` – default color (same format)
 
 Options:
-- `values` or `generator` (same as plain dropdown; selection value is always `text`, `value` fields are ignored)
+- `values` or `generator` (same as plain dropdown; `value` is used when present, otherwise `text`)
 - `height` for scrollable menus
 - `useOldStyle = true` to use the classic `WowStyle1DropdownTemplate` button style
 - `hasOpacity = true` to allow alpha
+- `previewFont` / `fontPreview` and `previewTexture` / `texturePreview` (same behavior as [Dropdown](dropdown))
+- Optional per-option overrides: `previewFont`, `previewFontSize`, `previewFontFlags`, `previewTexture`, `previewTextureAlpha`
+- Preview options work for both `values` and `generator`.
+- For `generator`, pass option metadata as the 4th argument so preview resolvers can read it.
 - `isEnabled(layoutName)` or `disabled(layoutName)`
 - `tooltip = "..."` to show a GameTooltip on hover
 - `isShown(layoutName)` or `hidden(layoutName)` to hide the row entirely (layout resizes)
-
-Note: if you need stored values that differ from the label, build the menu with a `generator`.
 
 
 Example:

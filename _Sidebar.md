@@ -2,6 +2,7 @@
 - Edit Mode
   - [Getting started](getting-started)
   - [API](api)
+  - [Standalone settings dialog](standalone-settings-dialog)
   - Widgets
     - [Frame](frame)
     - [Checkbox](checkbox)
@@ -36,3 +37,8 @@
     - [Slider](settings-slider)
     - [Sound Dropdown](settings-sound-dropdown)
   - [Examples](settings-examples)
+- Debug Mode
+  - [Overview](debug-overview)
+  - [Getting started](debug-getting-started)
+  - [API](debug-api)
+  - [Examples](https://raw.githubusercontent.com/R41z0r/LibEQOL/main/examples/DebugModeExamples.lua)

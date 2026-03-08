@@ -1,5 +1,17 @@
 # Edit Mode API reference
 
+## Native module loading
+- Default behavior is unchanged: `LibEQOL.xml` loads `LibEQOLEditMode-1.0`.
+- To use the optional native flow, additionally include `LibEQOLNativeEditMode.xml` and fetch `LibStub("LibEQOLNativeEditMode-1.0")`.
+
+## Native control API
+- `EnterEditMode()` – shows the native manager and enters edit mode.
+- `ExitEditMode()` – hides the native manager and exits edit mode.
+- `ToggleEditMode()` – toggles native edit mode.
+- `SetSnapEnabled(enabled)` / `GetSnapEnabled()` – toggle/query native snap behavior.
+- `SetGridEnabled(enabled)` / `GetGridEnabled()` – toggle/query native grid visibility.
+- `SetGridSize(size)` / `GetGridSize()` – set/query native grid density.
+
 ## Core
 - `AddFrame(frame, callback, defaultPosition)` – registers a frame for Edit Mode. `callback(frame, layoutName, point, x, y)` runs on move/reset; anchors stay relative to the frame’s current parent (or its existing relative frame when nudging). `defaultPosition` defaults to `{ point = "CENTER", x = 0, y = 0 }` relative to the parent. Opt-in overlay/label toggle via `defaultPosition.enableOverlayToggle = true` (alias `overlayToggleEnabled = true`). Control drag via `defaultPosition.allowDrag`/`dragEnabled` (boolean or `function(layoutName, layoutIndex)`). Control built-ins via `defaultPosition.showReset = false` (hide Reset Position) and `defaultPosition.showSettingsReset = false` (hide Settings Reset). Settings layout overrides: `defaultPosition.settingsSpacing`, `defaultPosition.settingsMaxHeight` (alias `defaultPosition.maxSettingsHeight`), `defaultPosition.sliderHeight`, `defaultPosition.dropdownHeight`, `defaultPosition.multiDropdownHeight`, `defaultPosition.multiDropdownSummaryHeight`, `defaultPosition.checkboxHeight`, `defaultPosition.colorHeight`, `defaultPosition.checkboxColorHeight`, `defaultPosition.dropdownColorHeight`, `defaultPosition.inputHeight`, `defaultPosition.dividerHeight`, `defaultPosition.collapsibleHeight`.
 - `GetFrameDefaultPosition(frame)` – returns the default position for a registered frame.
@@ -14,9 +26,18 @@
 ## Settings dialog
 - `AddFrameSettings(frame, settingsTable)` – adds setting rows. See widget pages for schemas.
 - `AddFrameSettingsButton(frame, data)` – adds a custom button under the settings list. `data` needs `text` and `click` handler.
+- `ShowStandaloneSettingsDialog(frame, options?)` – opt-in entry point that opens the shared settings dialog outside Edit Mode and returns `dialog`, or `nil, err` on failure. Existing Edit Mode behavior is unchanged unless this is called. By default it reuses rows/buttons/default position registered for that frame. `options` may override `title`, `settings`, `buttons`, `defaultPosition`, `showReset`, `showSettingsReset`, `settingsSpacing`, `settingsMaxHeight`/`maxSettingsHeight`, dialog anchor (`point`, `relativePoint`, `relativeTo`, `x`, `y`, plus `anchor*`/`offset*` aliases), and `onHide(dialog, frame)`. This fails while Edit Mode is active, and also fails if no settings, buttons, or reset position resolve for the target frame.
+- `HideStandaloneSettingsDialog(frame?)` – hides the active standalone dialog and returns `true` when it closed. If `frame` is provided, it only closes when that frame owns the active standalone dialog.
+- `IsStandaloneSettingsDialogShown(frame?)` – returns whether the shared dialog is currently shown in standalone mode; optional `frame` filters by owner.
 - `internal:RefreshSettings()` – re-evaluates `isEnabled`/`disabled` predicates on visible rows.
 - `internal:RefreshSettingValues(targetSettings?)` – re-runs `Setup` on visible rows so their displayed values match changes you applied in another setting’s `set(...)`. Optionally pass a table of setting row tables to refresh only those rows; by default all visible rows refresh.
 - Settings rows support `tooltip = "..."` to show a GameTooltip on hover.
+
+### Standalone dialog notes
+- The standalone dialog reuses the same pooled widget system and row schema as `AddFrameSettings`.
+- Only one shared dialog exists for both Edit Mode and standalone usage.
+- Omitting `options.settings` / `options.buttons` reuses data previously registered for that frame.
+- The built-in "Reset Position" button can also work for unregistered frames when `options.defaultPosition` is provided; it resets the frame anchor directly, but only registered frames fire the normal move callback.
 
 ## Edit Mode manager toggle panel
 Adds a simple checkbox list under `EditModeManagerFrame` to show/hide addon frames (or anything you want).
@@ -176,16 +197,18 @@ EditMode:RefreshManagerToggles()
 ```
 
 ## Callbacks
-- `RegisterCallback(event, callback)` – `event` is `"enter"`, `"exit"`, `"layout"`, `"layoutadded"`, `"layoutdeleted"`, `"layoutrenamed"`, `"layoutduplicate"`, or `"spec"`.
+- `RegisterCallback(event, callback)` – `event` is `"enter"`, `"exit"`, `"layout"`, `"layoutadded"`, `"layoutdeleted"`, `"layoutrenamed"`, `"layoutduplicate"`, `"spec"`, or `"selectionchanged"` (also accepts `"SelectionChanged"`).
   - `layout` callback receives `(layoutName, layoutIndex)`.
   - `layoutadded` receives `(addedLayoutIndex, activateNewLayout, isLayoutImported, layoutType, layoutName)`; `activateNewLayout=true` means the new layout was activated immediately; `isLayoutImported=true` distinguishes imports from copy/new; `layoutType` is `Enum.EditModeLayoutType`.
   - `layoutdeleted` receives `(deletedLayoutIndex, deletedLayoutName)`; the name is pulled from the cached snapshot before refreshing layouts from the API.
   - `layoutrenamed` receives `(oldName, newName, layoutIndex)` where `layoutIndex` is the UI index (custom layouts are offset by +2); this only fires for actual rename operations, not for index shifts caused by deleting a layout.
   - `layoutduplicate` receives `(addedLayoutIndex, duplicateIndices, isLayoutImported, layoutType, layoutName)` when the added layout matches existing ones (uses `C_EditMode.ConvertLayoutInfoToString`; indices are UI indices, i.e. offset by +2 relative to `GetLayouts().layouts`; the name is the new layout’s name once, not per duplicate).
   - `spec` receives `(specIndex)` from `GetSpecialization()` (or nil if unavailable).
+  - `selectionchanged` receives `(frame)` for the currently selected registered frame, or `nil` when selection is cleared.
 - `GetActiveLayoutName()` – returns the active Edit Mode layout.
 - `GetActiveLayoutIndex()` – returns the active layout index.
 - `IsInEditMode()` – returns `true` when Edit Mode is open.
+- `GetSelectedFrame()` – returns the currently selected registered frame, or `nil` when nothing is selected.
 - `GetLayouts()` – returns an array of `{ index, name, layoutType, isActive }` for UI indices (1/2 use `LAYOUT_STYLE_MODERN` / `LAYOUT_STYLE_CLASSIC` and `Enum.EditModeLayoutType.Modern` / `Enum.EditModeLayoutType.Classic` when available). `isActive` is `1` for the active layout, else `0`.
 
 ## SettingType values
