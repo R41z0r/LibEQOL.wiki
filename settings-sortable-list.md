@@ -58,6 +58,8 @@ SettingsLib:CreateSortableList(category, {
 ```
 
 ## Options
+- `drag = false` or `draggable = false` – disables drag-and-drop reordering. Dragging is enabled by default.
+- `dropHighlightColor = { r, g, b, a }` – customizes the drop target highlight.
 - `delete = false` or `deletable = false` – hides the delete button.
 - `add = false` – hides the Add button.
 - `addButtonText` / `addText`, `addButtonWidth`, `emptyAddText`.
