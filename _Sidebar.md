@@ -35,6 +35,7 @@
     - [Multi Dropdown](settings-multi-dropdown)
     - [Scroll Dropdown](settings-scroll-dropdown)
     - [Slider](settings-slider)
+    - [Sortable List](settings-sortable-list)
     - [Sound Dropdown](settings-sound-dropdown)
   - [Examples](settings-examples)
 - Debug Mode

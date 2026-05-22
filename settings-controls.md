@@ -200,6 +200,20 @@ SettingsLib:CreateSoundDropdown(cat, {
 ### Color Overrides
 List of swatches with reset/default support. Accepts the same dependency fields (`parent`, `parentCheck`, `isEnabled`). Supports `hasOpacity` to surface the alpha slider. See [Settings Color Overrides](settings-color-overrides).
 
+### Sortable List
+Ordered list row with up/down controls, optional delete, and optional Add menu. See [Settings Sortable List](settings-sortable-list).
+```lua
+SettingsLib:CreateSortableList(cat, {
+    name = "Colors",
+    getItems = function() return MyDB.colorOrder end,
+    setItems = function(items) MyDB.colorOrder = items end,
+    addOptions = {
+        { value = "class", label = "Class Colors" },
+        { value = "reaction", label = "Reaction" },
+    },
+})
+```
+
 ### Expandable Section
 Collapsible group header. Pass `parentSection` (or `expandWith`) into child controls to tie their `ShownPredicate` to the section state.
 ```lua
