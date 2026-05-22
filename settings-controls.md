@@ -201,7 +201,7 @@ SettingsLib:CreateSoundDropdown(cat, {
 List of swatches with reset/default support. Accepts the same dependency fields (`parent`, `parentCheck`, `isEnabled`). Supports `hasOpacity` to surface the alpha slider. See [Settings Color Overrides](settings-color-overrides).
 
 ### Sortable List
-Ordered list row with up/down controls, optional delete, and optional Add menu. See [Settings Sortable List](settings-sortable-list).
+Ordered list row with up/down controls, drag-and-drop reordering, drop highlight, floating drag text preview, optional delete, and optional Add menu. See [Settings Sortable List](settings-sortable-list).
 ```lua
 SettingsLib:CreateSortableList(cat, {
     name = "Colors",
@@ -211,6 +211,8 @@ SettingsLib:CreateSortableList(cat, {
         { value = "class", label = "Class Colors" },
         { value = "reaction", label = "Reaction" },
     },
+    dragGhost = true,
+    dropHighlightColor = { 0.2, 0.7, 0.2, 0.28 },
 })
 ```
 
