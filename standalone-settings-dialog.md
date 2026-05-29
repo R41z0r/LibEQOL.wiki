@@ -112,6 +112,10 @@ Failure cases:
 
 Hides the active standalone dialog and returns `true` when one was closed. If `frame` is passed, the dialog is only hidden when it currently belongs to that frame.
 
+### `HideSettingsDialog(frame?)`
+
+Hides the active shared settings dialog in any mode and returns `true` when one was closed. If `frame` is passed, the dialog is only hidden when it currently belongs to that frame. Use this before unregistering or deleting a frame whose settings may be open.
+
 ### `IsStandaloneSettingsDialogShown(frame?)`
 
 Returns `true` when the shared dialog is currently open in standalone mode. If `frame` is passed, it only returns `true` when that frame owns the active standalone dialog.
