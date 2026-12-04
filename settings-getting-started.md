@@ -24,6 +24,22 @@ local rootCategory = SettingsLib:CreateRootCategory("My AddOn")
 -- or SettingsLib:CreateCategory(parentCategory, "Subsection")
 ```
 
+### Optional Canvas layout
+
+Introduced in LibEQOL `26-beta2` (Settings Mode `25.1.0` or later). Categories use Vertical Layout by default. To opt in to Canvas, pass `{ canvas = true }` when creating the category.
+
+```lua
+local rootCategory = SettingsLib:CreateRootCategory("My AddOn", nil, nil, nil, { canvas = true })
+local general = SettingsLib:CreateCategory(rootCategory, "General")
+
+-- Override the inherited layout for this category and its descendants.
+local searchable = SettingsLib:CreateCategory(rootCategory, "Advanced", nil, nil, nil, { canvas = false })
+```
+
+The existing control calls, settings keys, and saved values stay the same. Canvas displays the same rows using Blizzard's settings-list template. For an in-game toggle, save the choice and apply it when creating the categories after `/reload`.
+
+**Workaround for the Discord search error.** Blizzard's global Options search skips Canvas categories, so their controls no longer appear in its results. In an in-game A/B test with Sensei on WoW Forever 1.60.1 (build 71139), searching for `Discord` reproduced `ADDON_ACTION_FORBIDDEN` for `IsUserOAuthed()` with Vertical Layout and did not reproduce it with Canvas. Other addons that still register Vertical Layout categories can continue to trigger the Blizzard bug. [WoWUIBugs #873](https://github.com/Stanzilla/WoWUIBugs/issues/873)
+
 ## 3) Add controls
 ```lua
 -- Boolean

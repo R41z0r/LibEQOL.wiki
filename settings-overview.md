@@ -21,6 +21,8 @@ end)
 
 Prefixing: set a unique prefix for your addon once (required, before registering controls) or pass `prefix`/`variable` on individual controls. The library refuses to change the prefix after it’s set; use per-control `prefix` if you need multiple namespaces.
 
+Categories default to Vertical Layout. [Canvas layout](settings-getting-started#optional-canvas-layout) is an opt-in workaround for the Discord error in Blizzard’s global Options search.
+
 Category helpers (Blizzard misses these):
 - `SettingsLib:GetCategoryByName(name[, fuzzyOrOpts])` – returns a category from Blizzard’s Settings panel by name. Caches results and refreshes from `SettingsPanel:GetAllCategories()` when called. Pass `true` for fuzzy lookup (case-insensitive + normalized substring), or `{ fuzzy = true, multiple = true }` to get an array of all fuzzy matches.
 - `SettingsLib:GetCategoryByID(id)` – returns a category by ID (numeric or string). Also caches and accepts either representation of the ID.
