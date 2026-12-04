@@ -1,13 +1,27 @@
 # Edit Mode API reference
 
+## Native module loading
+- Default behavior is unchanged: `LibEQOL.xml` loads `LibEQOLEditMode-1.0`.
+- To use the optional native flow, additionally include `LibEQOLNativeEditMode.xml` and fetch `LibStub("LibEQOLNativeEditMode-1.0")`.
+
+## Native control API
+- `EnterEditMode()` – shows the native manager and enters edit mode.
+- `ExitEditMode()` – hides the native manager and exits edit mode.
+- `ToggleEditMode()` – toggles native edit mode.
+- `SetSnapEnabled(enabled)` / `GetSnapEnabled()` – toggle/query native snap behavior.
+- `SetGridEnabled(enabled)` / `GetGridEnabled()` – toggle/query native grid visibility.
+- `SetGridSize(size)` / `GetGridSize()` – set/query native grid density.
+
 ## Core
-- `AddFrame(frame, callback, defaultPosition)` – registers a frame for Edit Mode. `callback(frame, layoutName, point, x, y)` runs on move/reset; anchors stay relative to the frame’s current parent (or its existing relative frame when nudging). `defaultPosition` defaults to `{ point = "CENTER", x = 0, y = 0 }` relative to the parent. Opt-in overlay/label toggle via `defaultPosition.enableOverlayToggle = true` (alias `overlayToggleEnabled = true`). Control drag via `defaultPosition.allowDrag`/`dragEnabled` (boolean or `function(layoutName, layoutIndex)`).
+- `SetFrameSettingsMaxHeight(frame, height)` – set a max height (in pixels) for the settings list only (the button bar is excluded); `nil` clears the override.
+- `SetFrameSettingsResetVisible(frame, showReset)` – hide or re-show the Settings-side "Reset to Default" button for that frame.
+- `AddFrame(frame, callback, defaultPosition)` – registers a frame for Edit Mode. `callback(frame, layoutName, point, x, y)` runs on move/reset; anchors stay relative to the frame’s current parent (or its existing relative frame when nudging). `defaultPosition` defaults to `{ point = "CENTER", x = 0, y = 0 }` relative to the parent. Opt-in overlay/label toggle via `defaultPosition.enableOverlayToggle = true` (alias `overlayToggleEnabled = true`). Use a drag predicate `function(layoutName, layoutIndex)`, or set `defaultPosition.dragEnabled = false` to disable dragging and nudging. Control built-ins via `defaultPosition.showReset = false` (hide Reset Position) and `defaultPosition.showSettingsReset = false` (hide Settings Reset). Settings layout overrides: `defaultPosition.settingsSpacing`, `defaultPosition.settingsMaxHeight` (alias `defaultPosition.maxSettingsHeight`), `defaultPosition.sliderHeight`, `defaultPosition.dropdownHeight`, `defaultPosition.multiDropdownHeight`, `defaultPosition.multiDropdownSummaryHeight`, `defaultPosition.checkboxHeight`, `defaultPosition.colorHeight`, `defaultPosition.checkboxColorHeight`, `defaultPosition.dropdownColorHeight`, `defaultPosition.inputHeight`, `defaultPosition.dividerHeight`, `defaultPosition.collapsibleHeight`.
 - `GetFrameDefaultPosition(frame)` – returns the default position for a registered frame.
 - `SetFrameResetVisible(frame, showReset)` – hide or re-show the automatic "Reset Position" button.
 - `SetFrameOverlayToggleEnabled(frame, enabled)` – allow or hide the eye-button that toggles the selection label/overlay; default is disabled until you opt-in.
 - `SetFrameDragEnabled(frame, enabledOrPredicate)` – allow/deny drag + keyboard nudging; accepts boolean or `function(layoutName, layoutIndex)`; `nil` clears the override.
 - `SetFrameCollapseExclusive(frame, enabled)` – when enabled, expanding one collapsible header on that frame will collapse the others. `defaultPosition.collapseExclusive` / `exclusiveCollapse` does the same at registration time.
-- Reset behavior: the Reset button sets each setting to its `default` (and `colorDefault` for color-enabled rows) if provided; settings without a `default` are skipped.
+- Reset behavior: the Reset button sets each setting to its `default` (and `colorDefault` for CheckboxColor rows) if provided; settings without a `default` are skipped.
 
 ## Snapping
 With Snap enabled, dragging a frame registered with `AddFrame` can snap it to eligible Edit Mode targets. During the snap preview and on drop, LibEQOL skips a target if its `HasValidSelectionRect()` method reports that its selection rectangle is invalid.
@@ -44,10 +58,13 @@ Anchor-mode drags skip the snap preview and magnetism. Mouse releases and arrow-
 The cancel hook runs immediately if the original selection and registered callback still own the frame, including when combat starts. Stopping movement on a protected frame is deferred until `PLAYER_REGEN_ENABLED`. Defer any protected frame changes in addon cleanup until after combat as well.
 
 ## Settings dialog
+- `HideSettingsDialog(frame?)` closes the active dialog in either mode, optionally restricted to its owning frame.
+- `IsStandaloneSettingsDialogShown(frame?)` – returns whether the shared dialog is currently shown in standalone mode; optional `frame` filters by owner.
+- `HideStandaloneSettingsDialog(frame?)` – hides the active standalone dialog and returns `true` when it closed. If `frame` is provided, it only closes when that frame owns the active standalone dialog.
 - `AddFrameSettings(frame, settingsTable)` – adds setting rows. See widget pages for schemas.
 - `AddFrameSettingsButton(frame, data)` – adds a custom button under the settings list. `data` needs `text` and `click` handler.
 - `internal:RefreshSettings()` – re-evaluates `isEnabled`/`disabled` predicates on visible rows.
-- `internal:RefreshSettingValues()` – re-runs `Setup` on visible rows so their displayed values match changes you applied in another setting’s `set(...)`.
+- `internal:RefreshSettingValues(targetSettings?)` – re-runs `Setup` on visible rows so their displayed values match changes you applied in another setting’s `set(...)`. Optionally pass a table of setting row tables to refresh only those rows; by default all visible rows refresh.
 - Settings rows support `tooltip = "..."` to show a GameTooltip on hover.
 
 Settings refreshes and updates to the open dialog for the same frame and mode wait while a settings row owns an open dropdown, a color picker, keyboard focus, or a held mouse button. Menus and color pickers opened elsewhere do not delay these updates. Switching frames or dialog modes closes the current row interactions before displaying the new settings. A focused input can commit to the current row on a normal switch or close.
@@ -137,12 +154,47 @@ Use `dialog:GetNavigationSettings()` for the settings table and count and `dialo
 `EditMode.internal:CreateSettingsView(parent)` creates a renderer with its own pooled rows. Set the parent width before calling `view:Render(settings, selection)`. Pass the current dialog selection if the rows need its frame context. Rendering replaces the previous rows, sizes the parent vertically, and returns a table keyed by each rendered setting definition. Use `view:IsSettingShown(setting)` to check a setting’s visibility for the active layout. Supply the rows for the active page and handle collapsible groups and buttons in the adapter. Call `view:Release()` to return the rows to that view’s pools.
 
 ## Edit Mode manager
+- `SetManagerTogglePanelMaxHeight(height)` – clamp panel height before the scrollbar appears.
 - `AddManagerToggle(data)` – registers or replaces a checkbox by `data.id`. If omitted, the ID defaults to `data.name` or `data.label`. `AddManagerCheckbox(data)` is an alias.
 - `AddManagerCategory(data)` – registers or updates a category by `data.id`, which defaults to its label.
 - `RemoveManagerToggle(id)` – removes the registration and hides its existing row immediately. Removing the last toggle also hides the panel immediately.
 - `RefreshManagerToggles()` – refreshes the visible panel synchronously, including checkbox values and enabled states. Use it when the panel needs to reflect external state changes immediately.
 
 Registration changes take effect immediately. With the manager visible, automatic panel rebuilds are normally batched until the next frame. With the manager hidden, the panel rebuilds when it opens. The normal Edit Mode entry refresh runs before registered `enter` callbacks.
+
+### Toggle schema
+Minimal fields:
+- `id` (optional) – unique string. Defaults to `name` or `label`.
+- `label` – visible text. Falls back to `name` or the ID.
+- `frames` or `frame` – a frame, global name (string), or a list of them. A function is also accepted and should return any of the above.
+- `category` – string (e.g. `"Enhance QoL"` or a category id) or a table `{ id, label, sort }`. If the string matches an existing category id, its label/sort are reused; otherwise a new category with that label is created. If omitted, the row goes into the default "Other" category.
+
+Optional fields:
+- `get(layoutName, layoutIndex)` – returns `true/false` for current value (e.g. from saved variables).
+- `set(layoutName, value, layoutIndex)` – applies the new value. Return `false` to reject the toggle.
+- `isEnabled(layoutName, layoutIndex)` / `disabled(layoutName, layoutIndex)` – enable/disable the checkbox.
+- `default` – initial value if no saved state exists.
+- `applyDefault` – set to `false` to prevent the default from being applied immediately.
+- `allowInCombat` – set to `true` to allow toggling while in combat (default is disabled in combat).
+
+### Notes
+- If you omit `id`, the `label` becomes the internal id (use that same string with `RemoveManagerToggle`).
+- Categories disappear automatically once they have no visible toggles.
+
+### Category schema
+- `label` (string, required) – visible header text.
+- `id` (string, optional) – internal key; defaults to `label`.
+- `sort` (optional) – `"label"` or a comparator `function(a, b)`. The comparator receives entries `{ id, label, data, order }`.
+
+### Example
+```lua
+EditMode:AddManagerCheckbox({
+  id = "MyAddon_All",
+  label = "My Addon (alles)",
+  category = { id = "EnhanceQoL", label = "Enhance QoL", sort = "label" },
+  frames = { MyFrame, MyOtherFrame },
+})
+```
 
 ### Configure the manager toggle panel
 
@@ -186,6 +238,7 @@ Available via `EditMode.SettingType`:
 - `SoundDropdown`
 - `MultiDropdown`
 - `Slider`
+- `Input`
 - `Color`
 - `CheckboxColor`
 - `DropdownColor`

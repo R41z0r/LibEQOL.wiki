@@ -2,7 +2,9 @@
 - Edit Mode
   - [Getting started](getting-started)
   - [API](api)
+  - [Standalone settings dialog](standalone-settings-dialog)
   - Widgets
+    - [Frame](frame)
     - [Checkbox](checkbox)
     - [Checkbox + Color](checkbox-color)
     - [Collapsible](collapsible)
@@ -12,9 +14,10 @@
     - [Dropdown + Color](dropdown-color)
     - [Multi Dropdown](multi-dropdown)
     - [Slider](slider)
+    - [Input](input)
   - Examples
-    - [EditModeExamples.lua](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/EditModeExamples.lua)
-    - [Overlay toggle + drag predicate + collapse-exclusive](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/overlay-toggle-example.lua)
+    - [EditModeExamples.lua](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOL/EditModeExamples.lua)
+    - [Overlay toggle + drag predicate + collapse-exclusive](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOL/overlay-toggle-example.lua)
 - Settings Mode
   - [Overview](settings-overview)
   - [Getting started](settings-getting-started)
@@ -22,10 +25,21 @@
   - Widgets
     - [Button / Text / Header](settings-button)
     - [Checkbox](settings-checkbox)
+    - [Checkbox + Button](settings-checkbox-button)
+    - [Checkbox + Dropdown](settings-checkbox-dropdown)
+    - [Checkbox + Slider](settings-checkbox-slider)
     - [Color Overrides](settings-color-overrides)
     - [Dropdown](settings-dropdown)
+    - [Input](settings-input)
     - [Keybind](settings-keybind)
     - [Multi Dropdown](settings-multi-dropdown)
+    - [Scroll Dropdown](settings-scroll-dropdown)
     - [Slider](settings-slider)
     - [Sound Dropdown](settings-sound-dropdown)
+    - [Sortable List](settings-sortable-list)
   - [Examples](settings-examples)
+- Debug Mode
+  - [Overview](debug-overview)
+  - [Getting started](debug-getting-started)
+  - [API](debug-api)
+  - [Examples](https://raw.githubusercontent.com/R41z0r/LibEQOL/main/examples/DebugModeExamples.lua)

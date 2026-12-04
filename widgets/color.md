@@ -29,4 +29,4 @@ Example:
 ```
 
 Example GIF:
-![Color example](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/assets/widgets/color/example.gif)
+![Color example](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOL/assets/widgets/color/example.gif)

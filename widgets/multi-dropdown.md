@@ -17,6 +17,7 @@ Options:
 - `setSelected(layoutName, value, isSelected, layoutIndex)` if you want to handle toggles individually instead of receiving a map
 - `height` to force a scrollable menu
 - `useOldStyle = true` to use the classic `WowStyle1DropdownTemplate` button style
+- `customText = "..."` (alias `customDefaultText`) to set a custom placeholder when no value is selected. If omitted, the field is empty.
 - `isEnabled(layoutName)` or `disabled(layoutName)` to toggle availability
 - `isShown(layoutName)` or `hidden(layoutName)` to hide the row entirely (layout resizes)
 - `tooltip = "..."` to show a GameTooltip on hover
@@ -27,7 +28,8 @@ Example:
 {
     name = "Show Roles",
     kind = EditMode.SettingType.MultiDropdown,
-    field = "roles",
+    get = function() return MyDB.roles end,
+    set = function(_, selection) MyDB.roles = selection end,
     default = { TANK = true, HEALER = true },
     values = {
         { text = "Tank", value = "TANK" },
@@ -38,4 +40,4 @@ Example:
 ```
 
 Example GIF:
-![Multi Dropdown example](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/assets/widgets/multi-dropdown/example.gif)
+![Multi Dropdown example](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOL/assets/widgets/multi-dropdown/example.gif)

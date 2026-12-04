@@ -10,7 +10,7 @@ Required fields:
 Optional:
 - `defaultCollapsed` (boolean; `true` to start collapsed when no stored state exists)
 - `getCollapsed(layoutName, layoutIndex)` / `setCollapsed(layoutName, collapsed, layoutIndex)` to manage state yourself; otherwise the library stores per-frame/per-layout state.
-- `isShown(layoutName)` or `hidden(layoutName)` to hide the header entirely (children stay hidden when parent is hidden).
+- `isShown(layoutName)` or `hidden(layoutName)` to hide the header entirely.
 - Child settings should set `parentId = "yourId"`; they are auto-hidden when the header is collapsed.
 
 Notes:
@@ -18,6 +18,20 @@ Notes:
 - Uses a stretch-style header with a plus/minus icon.
 
 Example GIF:
-![Collapsible example](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/assets/widgets/collapsible/example.gif)
+![Collapsible example](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOL/assets/widgets/collapsible/example.gif)
 
 Example:
+```lua
+local showBorder = true
+EditMode:AddFrameSettings(MyFrame, {
+    { kind = EditMode.SettingType.Collapsible, name = "Appearance", id = "appearance" },
+    {
+        kind = EditMode.SettingType.Checkbox,
+        name = "Show border",
+        parentId = "appearance",
+        default = true,
+        get = function() return showBorder end,
+        set = function(_, value) showBorder = value end,
+    },
+})
+```

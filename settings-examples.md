@@ -3,7 +3,13 @@
 ## Compact setup
 ```lua
 local SettingsLib = LibStub("LibEQOLSettingsMode-1.0")
-SettingsLib:SetVariablePrefix("MyAddon_")
+local PREFIX = "MyAddon_" -- required: prefix or variable per control (SetVariablePrefix is deprecated)
+-- Deprecated: SetVariablePrefix("MyAddon_") still works for now, but will be removed.
+-- Prefer passing prefix per control.
+-- Optional: badge resolver (deprecated). Prefer SetNewTagResolverForPrefix("MyAddon_", fn).
+-- SettingsLib:SetNewTagResolver(function(idOrVar)
+--     return idOrVar == "MyAddon_NewFeature"
+-- end)
 
 local cat = SettingsLib:CreateRootCategory("My AddOn")
 
@@ -14,6 +20,7 @@ SettingsLib:CreateCheckbox(cat, {
     default = true,
     get = function() return MyDB.enabled end,
     set = function(value) MyDB.enabled = value end,
+    prefix = PREFIX,
 })
 
 -- Slider
@@ -27,6 +34,7 @@ SettingsLib:CreateSlider(cat, {
     get = function() return MyDB.opacity end,
     set = function(value) MyDB.opacity = value end,
     formatter = function(value) return string.format("%d%%", value * 100) end,
+    prefix = PREFIX,
 })
 
 -- Multi dropdown
@@ -36,22 +44,40 @@ SettingsLib:CreateMultiDropdown(cat, {
     values = { { text = "Tank", value = "TANK" }, { text = "Healer", value = "HEALER" }, { text = "DPS", value = "DPS" }, },
     getSelection = function() return MyDB.roles end,
     setSelection = function(selection) MyDB.roles = selection end,
+    prefix = PREFIX,
 })
 
 -- Sound dropdown
 SettingsLib:CreateSoundDropdown(cat, {
     key = "Sound",
     name = "Alert sound",
-    values = { "ReadyCheck", "RaidWarning", 567482 },
+    values = { "ReadyCheck", "RaidWarning" },
+    previewSoundFunc = function(value)
+        PlaySound(value == "RaidWarning" and SOUNDKIT.RAID_WARNING or SOUNDKIT.READY_CHECK, "Master")
+    end,
     get = function() return MyDB.sound end,
     set = function(value) MyDB.sound = value end,
     playbackChannel = "Master",
+    prefix = PREFIX,
+})
+
+-- Input (export string)
+SettingsLib:CreateInput(cat, {
+    key = "ExportString",
+    name = "Export string",
+    get = function() return MyDB.exportString end,
+    set = function(value) MyDB.exportString = value end,
+    readOnly = true,
+    selectAllOnFocus = true,
+    multiline = true,
+    multilineHeight = 80,
+    prefix = PREFIX,
 })
 
 -- Extra button
 SettingsLib:CreateButton(cat, {
     text = "Open advanced options",
-    click = function() Settings.OpenToCategory("AnotherCategory") end,
+    click = function() Settings.OpenToCategory(advancedCategory:GetID()) end,
 })
 ```
 
@@ -70,6 +96,19 @@ SettingsLib:CreateDropdown(cat, {
     end,
     get = function() return MyDB.activeProfile end,
     set = function(value) MyDB.activeProfile = value end,
+    prefix = PREFIX,
+})
+
+-- Scrollable dropdown for long lists
+SettingsLib:CreateScrollDropdown(cat, {
+    key = "ProfileScroll",
+    name = "Profile (scroll)",
+    default = "Default",
+    optionfunc = function() return MyDB.profiles end,
+    height = 220,
+    get = function() return MyDB.activeProfile end,
+    set = function(value) MyDB.activeProfile = value end,
+    prefix = PREFIX,
 })
 ```
 
@@ -85,6 +124,7 @@ SettingsLib:CreateKeybind(cat, {
 Trigger `Settings.NotifyUpdate` when a control changes. Set `notify = true` to reuse the setting’s variable, or pass a custom tag.
 ```lua
 local checkbox, setting = SettingsLib:CreateCheckbox(cat, {
+    prefix = "MyAddon_",
     key = "UseAdvanced",
     name = "Use advanced mode",
     default = false,

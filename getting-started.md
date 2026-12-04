@@ -57,6 +57,14 @@ EditMode:AddFrame(MyFrame, function(frame, layoutName, point, x, y)
     frame:SetPoint(point, UIParent, point, x, y)
 end, { point = "CENTER", x = 0, y = 0 })
 ```
+Set `MyFrame.editModeName = "My Overlay"` to change the label in the Edit Mode list / overlap menu. The `defaultPosition` table also accepts flags to gate drag, show the overlay eye-button, and hide reset buttons—see the quick reference below or the [Frame widget](frame) page for the full list.
+
+Common flags on `defaultPosition` (all optional):
+- `allowDrag`/`dragEnabled` = `true` or `function(layoutName, layoutIndex)` to gate dragging and keyboard nudging. Use `dragEnabled = false` to disable both.
+- `enableOverlayToggle`/`overlayToggleEnabled` = `true` to show the eye-button that hides the selection label/overlay.
+- `showReset = false` to hide the "Reset Position" button; `showSettingsReset = false` to hide the Settings reset button for that frame.
+- `collapseExclusive`/`exclusiveCollapse` = `true` to make collapsible headers under this frame’s settings exclusive.
+- `settingsMaxHeight`/`maxSettingsHeight` = number to cap the settings list height (scrolls when needed; the button bar below is not included).
 
 ## Add settings rows
 ```lua
@@ -83,10 +91,12 @@ EditMode:AddFrameSettings(MyFrame, {
 ```
 
 ## Buttons and callbacks
+
+The example assumes `MyCategory` is your registered Blizzard Settings category.
 ```lua
 EditMode:AddFrameSettingsButton(MyFrame, {
     text = "Open full config",
-    click = function() OpenOptionsFrameToCategory("MyAddon") end,
+    click = function() Settings.OpenToCategory(MyCategory:GetID()) end,
 })
 
 EditMode:RegisterCallback("layout", function(layoutName)
@@ -94,14 +104,38 @@ EditMode:RegisterCallback("layout", function(layoutName)
 end)
 ```
 
+## Open the same panel outside Edit Mode
+```lua
+local dialog, err = EditMode:ShowStandaloneSettingsDialog(MyFrame, {
+    title = "My Overlay",
+    point = "CENTER",
+    relativeTo = UIParent,
+    relativePoint = "CENTER",
+    x = 0,
+    y = 0,
+})
+
+if not dialog then
+    print("Could not open settings:", err)
+end
+```
+
+This is opt-in and does not change the normal Edit Mode behavior unless you call it. It reuses the same dialog widget and, by default, the same rows/buttons you registered with `AddFrameSettings` and `AddFrameSettingsButton`. You can also pass `settings`, `buttons`, and `defaultPosition` directly to build a standalone popup for an unregistered frame. See [Standalone settings dialog](standalone-settings-dialog) for the full option list.
+
 ## Tips
 - Edit Mode is blocked in combat; movement callbacks will not fire there.
+- `ShowStandaloneSettingsDialog` returns `nil, err` while Edit Mode is active; only one shared dialog exists at a time.
 - Call `EditMode.internal:RefreshSettings()` after changing data that drives `isEnabled`/`disabled` logic for visible rows.
-- Call `EditMode.internal:RefreshSettingValues()` if you change other setting values inside a `set(...)` handler and want the visible rows to update immediately.
+- Call `EditMode.internal:RefreshSettingValues()` if you change other setting values inside a `set(...)` handler and want the visible rows to update immediately (pass an optional table of specific setting rows to refresh only those).
 - `AddFrame` callback signature: `callback(frame, layoutName, point, x, y)`; anchors stay relative to the frame’s parent (or its existing relative frame when nudging).
 - Per-frame flags (set on the `defaultPosition` table passed to `AddFrame`, or via the setter APIs later):
   - Overlay toggle: `enableOverlayToggle = true` (alias `overlayToggleEnabled = true`) or `EditMode:SetFrameOverlayToggleEnabled(frame, true)`.
-  - Drag/nudge: `allowDrag`/`dragEnabled` = boolean or `function(layoutName, layoutIndex)`, or `EditMode:SetFrameDragEnabled(frame, value)`.
+  - Drag/nudge: `allowDrag`/`dragEnabled` accept a predicate. To disable both at registration, use `dragEnabled = false`, or `EditMode:SetFrameDragEnabled(frame, value)`.
+  - Reset buttons: `showReset = false` hides the "Reset Position" button; `showSettingsReset = false` hides the Settings reset button for that frame. Runtime: `SetFrameResetVisible` / `SetFrameSettingsResetVisible`.
+  - Settings list height: `settingsMaxHeight`/`maxSettingsHeight` or runtime `SetFrameSettingsMaxHeight` (caps the list only; button bar is excluded).
   - Exclusive collapsibles: `collapseExclusive = true` (alias `exclusiveCollapse = true`), or `EditMode:SetFrameCollapseExclusive(frame, true)`.
-- See `examples/EditModeExamples.lua` (https://raw.githubusercontent.com/R41z0r/LibEQOL/main/examples/EditModeExamples.lua) or `docs/overlay-toggle-example.lua` for working examples (overlay toggle, drag predicate, collapse-exclusive). GIF: https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/assets/widgets/frames/example-hideoverlay.gif
+  - Settings layout: `settingsSpacing`, `settingsMaxHeight`, `sliderHeight`, `dropdownHeight`, `multiDropdownHeight`, `multiDropdownSummaryHeight`, `checkboxHeight`, `colorHeight`, `checkboxColorHeight`, `dropdownColorHeight`, `inputHeight`, `dividerHeight`, `collapsibleHeight`.
+- Need more detail? See the [Frame widget](frame) page for the full surface area.
+- Need the dialog outside Edit Mode? See [Standalone settings dialog](standalone-settings-dialog).
+- See `examples/EditModeExamples.lua` (https://raw.githubusercontent.com/R41z0r/LibEQOL/main/examples/EditModeExamples.lua) or `docs/overlay-toggle-example.lua` for working examples (overlay toggle, drag predicate, collapse-exclusive). GIF: https://raw.githubusercontent.com/wiki/R41z0r/LibEQOL/assets/widgets/frames/example-hideoverlay.gif
 - Arrow keys nudge the selected frame (Shift for larger steps) while Edit Mode is active.

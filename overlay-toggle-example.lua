@@ -25,6 +25,8 @@ local function setPos(layout, point, x, y)
 	frame:SetPoint(point, UIParent, point, x, y)
 end
 
+setPos(nil, state.point, state.x, state.y)
+
 EditMode:AddFrame(frame, function(_, layoutName, point, x, y)
 	setPos(layoutName, point, x, y)
 end, {
@@ -33,15 +35,21 @@ end, {
 	y = state.y,
 	enableOverlayToggle = true,
 	allowDrag = function()
-		return not state.dragCondition or frame:GetParent() == UIParent
+		return not state.dragCondition
 	end,
 	collapseExclusive = state.collapseExclusive,
 })
 
 EditMode:AddFrameSettings(frame, {
 	{
+		name = "Groups",
+		kind = EditMode.SettingType.Collapsible,
+		id = "groups",
+	},
+	{
 		name = "Collapse exclusives",
 		kind = EditMode.SettingType.Checkbox,
+		parentId = "groups",
 		get = function() return state.collapseExclusive end,
 		set = function(_, v)
 			state.collapseExclusive = v
@@ -51,20 +59,19 @@ EditMode:AddFrameSettings(frame, {
 		tooltip = "Expanding one collapsible will collapse the others.",
 	},
 	{
-		name = "Disable drag when parented",
+		name = "Movement",
+		kind = EditMode.SettingType.Collapsible,
+		id = "movement",
+	},
+	{
+		name = "Lock dragging",
 		kind = EditMode.SettingType.Checkbox,
+		parentId = "movement",
 		get = function() return state.dragCondition end,
 		set = function(_, v)
 			state.dragCondition = v
-			if v then
-				EditMode:SetFrameDragEnabled(frame, function()
-					return frame:GetParent() == UIParent
-				end)
-			else
-				EditMode:SetFrameDragEnabled(frame, nil)
-			end
 		end,
 		default = false,
-		tooltip = "Only allow drag/nudge when parent is UIParent.",
+		tooltip = "Disable moving this frame with the mouse or arrow keys.",
 	},
 })

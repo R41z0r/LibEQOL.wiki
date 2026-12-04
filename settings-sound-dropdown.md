@@ -1,19 +1,21 @@
 # Sound Dropdown
 
-Single-select dropdown with preview support. Accepts static options, a dynamic `optionfunc`, and integrates with LibSharedMedia (if available) via `soundResolver`.
+Single-select dropdown with preview support. Accepts static options, a dynamic `optionfunc`, and integrates with LibSharedMedia (if available) by default. Supply `soundResolver` to override how values resolve to sound files.
 
 Required:
-- `key`, `name`
-- `values`/`options` (array or key/value map) **or** `optionfunc()`
-- `get` / `set` (value is a string or numeric sound ID)
+- `key`, `name` (or `text`)
+- `prefix` **or** `variable` (or set a global prefix via `SetVariablePrefix`, deprecated).
+- `values`/`options` (array or key/value map) **or** `optionfunc()` (falls back to LibSharedMedia “sound” list when omitted).
+- `get` / `set` for the stored option value. `default` optional; `varType` defaults to `String` unless overridden.
 
 Options:
 - `soundResolver(value)` → path or file ID (override the built-in LSM lookup).
-- `previewSoundFunc(value)` → custom preview handler; otherwise the mixin plays the resolved sound.
-- `playbackChannel` (string, e.g. `"Master"`) or `getPlaybackChannel(value)`.
-- UI tweaks: `placeholderText`, `previewTooltip`, `menuHeight`, `frameWidth`, `frameHeight`, `dropdownTemplate`, `dropdownAnchors`, `previewButtonAnchor`, `previewWidth`, `previewIconTexture`/`previewIconAtlas`.
+- `previewSoundFunc(value, widget)` → custom preview handler; otherwise it calls `PlaySoundFile` with the resolved path or file data ID. To preview a sound kit ID, call `PlaySound` from this callback.
+- `playbackChannel` (string, e.g. `"Master"`) or `getPlaybackChannel()`.
 - `callback(value, option)` fires after selection.
-- Standard fields: `searchtags`, `parent`, `parentCheck`.
+- Ordering for map-style `values`: use `order = { "Key1", "Key2", ... }`; remaining entries are appended.
+- UI tweaks: `placeholderText` (default “None”), `previewTooltip` (default “Preview”), `menuHeight` (default 200), `frameWidth`/`frameHeight` (defaults 280/26). Preview button offset is nudged +3px by default; dropdown width is derived from `frameWidth` minus the preview button (~30px); set `frameWidth` to tune it.
+- Standard fields: `searchtags`, `parent`, `parentCheck`, `isEnabled`, `parentSection`/`expandWith`.
 
 Example:
 ```lua
@@ -30,6 +32,10 @@ SettingsLib:CreateSoundDropdown(category, {
     set = function(value) MyDB.sound = value end,
     soundResolver = resolveLSMSound,
     playbackChannel = "Master",
+    prefix = "MyAddon_",
     callback = function(value) print("Selected sound:", value) end,
+    parent = parentInitializer, -- optional: hide/disable with another control
+    parentCheck = function() return MyDB.alertsEnabled end,
+    isEnabled = function() return not InCombatLockdown() end,
 })
 ```

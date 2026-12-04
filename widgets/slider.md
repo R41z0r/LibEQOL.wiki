@@ -37,6 +37,6 @@ Example:
 
 Example GIFs:
 - Slider:
-  ![Slider example](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/assets/widgets/slider/example.gif)
+  ![Slider example](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOL/assets/widgets/slider/example.gif)
 - Slider with input:
-  ![Slider input example](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOLWiki/assets/widgets/slider/example_input.gif)
+  ![Slider input example](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOL/assets/widgets/slider/example_input.gif)

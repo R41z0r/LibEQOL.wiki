@@ -92,9 +92,9 @@ local examples = {
 				field = "dropdown",
 				default = "Option A",
 				values = {
-					{ text = "Option A", isRadio = true },
-					{ text = "Option B", isRadio = true },
-					{ text = "Option C", isRadio = true },
+					{ text = "Option A" },
+					{ text = "Option B" },
+					{ text = "Option C" },
 				},
 			},
 		},
@@ -194,19 +194,33 @@ local examples = {
 				field = "checkboxColorEnabled",
 				default = true,
 				colorField = "checkboxColor",
-			colorDefault = { 1, 0.8, 0.2, 1 },
-			hasOpacity = true,
+				colorDefault = { 1, 0.8, 0.2, 1 },
+				hasOpacity = true,
+			},
 		},
 	},
 	{
 		key = "OverlayToggle",
 		title = "Overlay Toggle",
 		color = { 0.4, 0.7, 0.9 },
-		defaults = { point = "CENTER", x = -80, y = -80, enableOverlayToggle = true, allowDrag = true },
+		defaults = {
+			point = "CENTER",
+			x = -80,
+			y = -80,
+			enableOverlayToggle = true,
+			allowDrag = true,
+			collapseExclusive = true,
+		},
 		settings = {
+			{
+				name = "General",
+				kind = EditMode.SettingType.Collapsible,
+				id = "general",
+			},
 			{
 				name = "Example toggle",
 				kind = EditMode.SettingType.Checkbox,
+				parentId = "general",
 				field = "demoToggle",
 				default = true,
 			},
@@ -225,8 +239,14 @@ local examples = {
 				tooltip = "When enabled, expanding one collapsible will collapse the others.",
 			},
 			{
-				name = "Disable drag when parented",
+				name = "Movement",
+				kind = EditMode.SettingType.Collapsible,
+				id = "movement",
+			},
+			{
+				name = "Lock dragging",
 				kind = EditMode.SettingType.Checkbox,
+				parentId = "movement",
 				field = "dragCondition",
 				default = false,
 				set = function(layout, value)
@@ -234,9 +254,7 @@ local examples = {
 					local frame = _G["LibEMIExample_OverlayToggle_Frame"]
 					if frame then
 						if value then
-							EditMode:SetFrameDragEnabled(frame, function()
-								return frame:GetParent() == UIParent
-							end)
+							EditMode:SetFrameDragEnabled(frame, false)
 						else
 							EditMode:SetFrameDragEnabled(frame, nil)
 						end
@@ -245,10 +263,9 @@ local examples = {
 				get = function(layout)
 					return getField("OverlayToggle", "dragCondition", false, layout)
 				end,
-				tooltip = "If enabled, drag/nudge only works when parent is UIParent.",
+				tooltip = "Disable moving this frame with the mouse or arrow keys.",
 			},
 		},
-	},
 	},
 	{
 		key = "DropdownColor",
@@ -268,9 +285,9 @@ local examples = {
 				field = "dropdownColorChoice",
 				default = "Default",
 				values = {
-					{ text = "Default", isRadio = true },
-					{ text = "Smooth", isRadio = true },
-					{ text = "Flat", isRadio = true },
+					{ text = "Default" },
+					{ text = "Smooth" },
+					{ text = "Flat" },
 				},
 				colorField = "dropdownColor",
 				colorDefault = { 0.2, 0.8, 0.2, 1 },
@@ -283,6 +300,8 @@ local examples = {
 local function registerExample(example)
 	local id = "LibEMIExample_" .. example.key
 	local frame = createExampleFrame(id .. "_Frame", example.title, example.color or { 0.7, 0.7, 0.7 })
+
+	frame:SetPoint(example.defaults.point, UIParent, example.defaults.point, example.defaults.x, example.defaults.y)
 
 	-- position callback
 	EditMode:AddFrame(frame, function(_, layoutName, point, x, y)
