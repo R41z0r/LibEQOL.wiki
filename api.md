@@ -136,6 +136,8 @@ end
 
 ### Settings navigation
 
+[Run the navigation adapter example](navigation-adapter-example) to try categories and search with a complete Lua file.
+
 - `SetSettingsNavigationFactory(factory)` installs a library-wide factory for the shared settings dialog. The library calls `factory(dialog)` when it first needs an adapter and reuses the returned adapter until the factory changes. Pass `nil` to remove the factory.
 - `SetFrameSettingsNavigation(frame, options)` opts a frame into navigation in Edit Mode. The library passes the options table to the adapter. Use `nil` or `false` to clear the frame’s opt-in. Navigation requires an installed factory.
 - `ShowStandaloneSettingsDialog(frame, options)` uses `options.settingsNavigation` as its own navigation options table. Omit it or pass `false` to use the standard settings list. Standalone dialogs use this per-call setting independently of the Edit Mode frame registration.
