@@ -17,6 +17,7 @@
     - [Input](input)
   - Examples
     - [Navigation adapter with categories and search](navigation-adapter-example)
+    - [Full navigation adapter with tabs and search](navigation-full-example)
     - [EditModeExamples.lua](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOL/EditModeExamples.lua)
     - [Overlay toggle + drag predicate + collapse-exclusive](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOL/overlay-toggle-example.lua)
 - Settings Mode
