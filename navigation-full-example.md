@@ -37,7 +37,7 @@ Put all groups you want to show in one category to open directly to tabs. Set `s
 
 ## Run the demo
 
-Use LibEQOL `26-beta1` or later. Load the private embed, the adapter and the demo in that order. For example, with the private XML in a `LibEQOL` directory:
+Use LibEQOL `26` or later. Load the private embed, the adapter and the demo in that order. For example, with the private XML in a `LibEQOL` directory:
 
 ```text
 LibEQOL/LibEQOLEditModePrivate.xml

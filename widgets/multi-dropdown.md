@@ -41,7 +41,7 @@ Example:
 
 ## Submenus and menu sections
 
-Development preview. This option is newer than LibEQOL `26-beta3`.
+Available in LibEQOL `26` and later.
 
 Set `group` on an option to place it in a submenu. An option without a group stays in the root menu. Use `menuSection` to separate consecutive sections within the same menu. A submenu shows a checkmark when any of its options are selected.
 

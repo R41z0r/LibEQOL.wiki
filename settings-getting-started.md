@@ -26,7 +26,7 @@ local rootCategory = SettingsLib:CreateRootCategory("My AddOn")
 
 ### Optional Canvas layout
 
-Introduced in LibEQOL `26-beta2` (Settings Mode `25.1.0` or later). Categories use Vertical Layout by default. To opt in to Canvas, pass `{ canvas = true }` when creating the category.
+Available in LibEQOL `26` and later (Settings Mode `25.1.0` or later). Categories use Vertical Layout by default. To opt in to Canvas, pass `{ canvas = true }` when creating the category.
 
 ```lua
 local rootCategory = SettingsLib:CreateRootCategory("My AddOn", nil, nil, nil, { canvas = true })

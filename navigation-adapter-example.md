@@ -1,6 +1,6 @@
 # Navigation adapter example
 
-This runnable example uses LibEQOL 26 Beta 1 or newer. It adds two category buttons and a search box to the Edit Mode settings dialog. It renders existing settings through LibEQOL's row renderer.
+This runnable example uses LibEQOL 26 or later. It adds two category buttons and a search box to the Edit Mode settings dialog. It renders existing settings through LibEQOL's row renderer.
 
 [Download navigation-adapter-example.lua](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOL/navigation-adapter-example.lua)
 The [full navigation example](navigation-full-example) includes Blizzard-style tabs, optional search and simulator screenshots.

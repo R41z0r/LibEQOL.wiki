@@ -7,7 +7,7 @@ A visual separator between setting rows. Use `kind = EditMode.SettingType.Divide
 - `isShown(layoutName)` or `hidden(layoutName)` controls whether the divider occupies space.
 - Use `parentId` to place the divider in an existing collapsible group or tab.
 
-The labeled divider is available in LibEQOL `26-beta3` and later. Dividers have no value callbacks or stored value.
+The labeled divider is available in LibEQOL `26` and later. Dividers have no value callbacks or stored value.
 
 ```lua
 {

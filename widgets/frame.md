@@ -51,6 +51,12 @@ end, {
 - `dividerHeight` – row height for divider rows (default `16`).
 - `collapsibleHeight` – row height for collapsible headers (default `24`).
 
+## Optional overlay color
+
+Available in LibEQOL `26` and later.
+
+Pass `overlayColor = { 0.25, 0.65, 0.95 }` in `defaultPosition` to tint the Edit Mode overlay for that frame. Use RGB components from 0 to 1. The selected frame uses a white outline for contrast. The overlay toggle also hides the custom overlay.
+
 ## Runtime toggles
 - Drag: `EditMode:SetFrameDragEnabled(frame, value)`
 - Overlay eye: `EditMode:SetFrameOverlayToggleEnabled(frame, enabled)`
