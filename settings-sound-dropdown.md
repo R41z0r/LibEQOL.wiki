@@ -17,20 +17,13 @@ Options:
 - UI tweaks: `placeholderText` (default “None”), `previewTooltip` (default “Preview”), `menuHeight` (default 200), `frameWidth`/`frameHeight` (defaults 280/26). Preview button offset is nudged +3px by default; dropdown width is derived from `frameWidth` minus the preview button (~30px); set `frameWidth` to tune it.
 - Standard fields: `searchtags`, `parent`, `parentCheck`, `isEnabled`, `parentSection`/`expandWith`.
 
-Example:
+Example using the sound names registered with LibSharedMedia. Load LibSharedMedia before creating the dropdown.
 ```lua
-local function resolveLSMSound(value)
-    local LSM = LibStub("LibSharedMedia-3.0", true)
-    if LSM then return LSM:Fetch("sound", value, true) end
-end
-
 SettingsLib:CreateSoundDropdown(category, {
     key = "AlertSound",
     name = "Alert sound",
-    values = { "RaidWarning", "ReadyCheck", "PVPFlagTaken" },
     get = function() return MyDB.sound end,
     set = function(value) MyDB.sound = value end,
-    soundResolver = resolveLSMSound,
     playbackChannel = "Master",
     prefix = "MyAddon_",
     callback = function(value) print("Selected sound:", value) end,

@@ -105,6 +105,9 @@ SettingsLib:CreateSoundDropdown(rootCategory, {
     key = "AlertSound",
     name = "Alert sound",
     values = { "ReadyCheck", "RaidWarning" },
+    previewSoundFunc = function(value)
+        PlaySound(value == "RaidWarning" and SOUNDKIT.RAID_WARNING or SOUNDKIT.READY_CHECK, "Master")
+    end,
     get = function() return MyDB.sound end,
     set = function(v) MyDB.sound = v end,
     prefix = PREFIX,
