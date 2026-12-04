@@ -5,16 +5,52 @@ Looking for the Blizzard Settings UI helper? See [Settings Mode → Getting star
 A minimal path to embed and use the `LibEQOLEditMode` sublib from `LibEQOL`.
 
 ## Install / embed
-- Standalone: drop `LibEQOL` into `Interface/AddOns` and enable it (loads automatically).
-- Embedded: place it under `libs/` and include the XML before you call the API.
-  ```
-  <Include file="libs/LibEQOL/LibEQOL.xml" />
-  ```
 
-## First frame
+LibEQOLEditMode uses Blizzard Edit Mode on WoW Retail and WoW Forever.
+
+### Standalone or public embed
+
+Install the standalone `LibEQOL` addon under `Interface/AddOns`, or place a copy under your addon's `libs/` folder. For a public embed, load LibStub before `libs/LibEQOL/LibEQOL.xml` in your TOC. If you load files from XML, include the library with this line after LibStub.
+
+```xml
+<Include file="libs/LibEQOL/LibEQOL.xml" />
+```
+
+In a Lua file loaded after LibEQOL, use the public lookup. `LibEQOL-1.0` is a compatibility alias for `LibEQOLEditMode-1.0`. Both names resolve to the highest public version loaded.
+
 ```lua
 local EditMode = LibStub("LibEQOLEditMode-1.0")
+```
 
+### Private Edit Mode embed
+
+Place your copy under `libs/LibEQOL/`. Load `LibEQOLEditModePrivate.xml` from your TOC before the Lua files that use it.
+
+```text
+libs/LibEQOL/LibEQOLEditModePrivate.xml
+MyAddon.lua
+```
+
+If you load files from XML, use this include before your addon scripts.
+
+```xml
+<Include file="libs/LibEQOL/LibEQOLEditModePrivate.xml" />
+```
+
+In `MyAddon.lua`, get the library from the private addon table passed to your Lua file.
+
+```lua
+local _, addon = ...
+local EditMode = addon.LibEQOLEditMode
+```
+
+This entry point loads only the Edit Mode helper and works without LibStub. It can coexist with public copies and with private copies from other addons. Each private instance runs the version shipped by its own addon. Its Edit Mode manager eye controls the frames registered with that instance.
+
+## First frame
+
+Use the `EditMode` local from the entry point you chose in the same Lua file.
+
+```lua
 -- Make a frame movable via Edit Mode
 EditMode:AddFrame(MyFrame, function(frame, layoutName, point, x, y)
     frame:ClearAllPoints()
@@ -59,8 +95,6 @@ end)
 ```
 
 ## Tips
-- Entry point: `LibStub("LibEQOLEditMode-1.0")`; `LibEQOL-1.0` stays as a compatibility alias.
-- Load `LibStub` before the library when embedding.
 - Edit Mode is blocked in combat; movement callbacks will not fire there.
 - Call `EditMode.internal:RefreshSettings()` after changing data that drives `isEnabled`/`disabled` logic for visible rows.
 - Call `EditMode.internal:RefreshSettingValues()` if you change other setting values inside a `set(...)` handler and want the visible rows to update immediately.

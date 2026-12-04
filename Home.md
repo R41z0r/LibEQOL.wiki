@@ -4,7 +4,7 @@ LibEQOL ships two helper modules:
 - **LibEQOLEditMode-1.0** – selection overlays, dialog widgets, and helpers for the Edit Mode settings frame.
 - **LibEQOLSettingsMode-1.0** – helpers for the Blizzard Settings UI (categories, controls, sound dropdown, multi-select, color overrides).
 
-The umbrella loader (`LibEQOL.lua`) surfaces sublibs on `_G.LibEQOL`. Load `LibStub` before the library when embedding.
+The public umbrella loader (`LibEQOL.lua`) exposes the sublibs on `_G.LibEQOL` and uses LibStub. The Edit Mode helper also supports a [private embed](getting-started#private-edit-mode-embed) without LibStub.
 Download: [CurseForge](https://www.curseforge.com/wow/addons/libeqol)
 
 ## Edit Mode
