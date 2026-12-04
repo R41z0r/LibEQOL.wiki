@@ -39,5 +39,27 @@ Example:
 }
 ```
 
+## Submenus and menu sections
+
+Development preview. This option is newer than LibEQOL `26-beta3`.
+
+Set `group` on an option to place it in a submenu. An option without a group stays in the root menu. Use `menuSection` to separate consecutive sections within the same menu. A submenu shows a checkmark when any of its options are selected.
+
+```lua
+values = {
+    { text = "Tank", value = "tank", group = "Party roles", menuSection = "support" },
+    { text = "Healer", value = "healer", group = "Party roles", menuSection = "support" },
+    { text = "Melee DPS", value = "melee", group = "Party roles", menuSection = "damage" },
+    { text = "Ranged DPS", value = "ranged", group = "Party roles", menuSection = "damage" },
+    { text = "Raid", value = "raid", group = "Content" },
+    { text = "Outdoor", value = "outdoor", group = "Content" },
+    { text = "Solo", value = "solo" },
+}
+```
+
+![Multi-dropdown with Party roles submenu, two checked options and a section divider](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOL/assets/widgets/multi-dropdown/grouped-menu.png)
+
+Captured in the WoW Forever UI simulator.
+
 Example GIF:
 ![Multi Dropdown example](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOL/assets/widgets/multi-dropdown/example.gif)
