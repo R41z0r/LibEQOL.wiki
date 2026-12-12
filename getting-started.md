@@ -44,7 +44,7 @@ local _, addon = ...
 local EditMode = addon.LibEQOLEditMode
 ```
 
-This entry point loads only the Edit Mode helper and works without LibStub. It can coexist with public copies and with private copies from other addons. Each private instance runs the version shipped by its own addon. Its Edit Mode manager eye controls the frames registered with that instance.
+This entry point loads only the Edit Mode helper and works without LibStub. It can coexist with public copies and with private copies from other addons. Each private instance runs the version shipped by its own addon. Compatible instances share the manager eye, visibility menu and overlap chooser. Each instance keeps its own frame registry and settings. See [Cross-addon Edit Mode](cross-addon-edit-mode) for working examples.
 
 ## First frame
 
@@ -57,7 +57,7 @@ EditMode:AddFrame(MyFrame, function(frame, layoutName, point, x, y)
     frame:SetPoint(point, UIParent, point, x, y)
 end, { point = "CENTER", x = 0, y = 0 })
 ```
-Set `MyFrame.editModeName = "My Overlay"` to change the label in the Edit Mode list / overlap menu. The `defaultPosition` table also accepts flags to gate drag, show the overlay eye-button, and hide reset buttons—see the quick reference below or the [Frame widget](frame) page for the full list.
+Set `MyFrame.editModeName = "My Overlay"` before `AddFrame` to label the overlay and overlap chooser. Use `AddManagerToggle` separately to list the frame in the visibility menu. The `defaultPosition` table also accepts flags to gate drag, show the overlay eye-button, and hide reset buttons—see the quick reference below or the [Frame widget](frame) page for the full list.
 
 Common flags on `defaultPosition` (all optional):
 - `allowDrag`/`dragEnabled` = `true` or `function(layoutName, layoutIndex)` to gate dragging and keyboard nudging. Use `dragEnabled = false` to disable both.
@@ -124,7 +124,7 @@ This is opt-in and does not change the normal Edit Mode behavior unless you call
 
 ## Tips
 - Edit Mode is blocked in combat; movement callbacks will not fire there.
-- `ShowStandaloneSettingsDialog` returns `nil, err` while Edit Mode is active; only one shared dialog exists at a time.
+- `ShowStandaloneSettingsDialog` returns `nil, err` while Edit Mode is active; each instance reuses its own dialog.
 - Call `EditMode.internal:RefreshSettings()` after changing data that drives `isEnabled`/`disabled` logic for visible rows.
 - Call `EditMode.internal:RefreshSettingValues()` if you change other setting values inside a `set(...)` handler and want the visible rows to update immediately (pass an optional table of specific setting rows to refresh only those).
 - `AddFrame` callback signature: `callback(frame, layoutName, point, x, y)`; anchors stay relative to the frame’s parent (or its existing relative frame when nudging).

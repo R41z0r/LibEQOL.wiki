@@ -1,5 +1,7 @@
 # Edit Mode API reference
 
+See [Cross-addon Edit Mode](cross-addon-edit-mode) for public and private examples of the Blizzard Edit Mode integration.
+
 ## Native module loading
 - Default behavior is unchanged: `LibEQOL.xml` loads `LibEQOLEditMode-1.0`.
 - To use the optional native flow, additionally include `LibEQOLNativeEditMode.xml` and fetch `LibStub("LibEQOLNativeEditMode-1.0")`.
@@ -24,9 +26,7 @@
 - Reset behavior: the Reset button sets each setting to its `default` (and `colorDefault` for CheckboxColor rows) if provided; settings without a `default` are skipped.
 
 ## Snapping
-With Snap enabled, dragging a frame registered with `AddFrame` can snap it to eligible Edit Mode targets. During the snap preview and on drop, LibEQOL skips a target if its `HasValidSelectionRect()` method reports that its selection rectangle is invalid.
-
-If you hook a custom frame into Edit Mode as a snap target, you can implement `HasValidSelectionRect()` and return `false` while the target's selection geometry is unavailable. Targets without this method are evaluated using their geometry.
+With Snap enabled, `AddFrame` provides eligible selections to the shared snap lookup. Dragging uses the current Blizzard snap settings and considers both Blizzard targets and visible selections from compatible addons. LibEQOL supplies `HasValidSelectionRect()` on registered selections and skips unavailable geometry. The normal move callback receives the dropped position. Save that position without storing a reference to the snap target.
 
 ## Drag cancellation
 
@@ -141,7 +141,7 @@ end
 - `SetSettingsNavigationFactory(factory)` installs a library-wide factory for the shared settings dialog. The library calls `factory(dialog)` when it first needs an adapter and reuses the returned adapter until the factory changes. Pass `nil` to remove the factory.
 - `SetFrameSettingsNavigation(frame, options)` opts a frame into navigation in Edit Mode. The library passes the options table to the adapter. Use `nil` or `false` to clear the frame’s opt-in. Navigation requires an installed factory.
 - `ShowStandaloneSettingsDialog(frame, options)` uses `options.settingsNavigation` as its own navigation options table. Omit it or pass `false` to use the standard settings list. Standalone dialogs use this per-call setting independently of the Edit Mode frame registration.
-- `OpenFrameSettings(frame, groupId?)` selects a registered frame while Edit Mode is active and combat lockdown is clear. It returns `true` when the dialog is shown for that frame. With the standard list, a matching collapsible group (by `id` or `name`) expands and the other groups collapse. With navigation, the adapter handles group focus. The return value reports whether the dialog opened, even if the group could not be focused.
+- `OpenFrameSettings(frame, groupId?)` selects a registered frame while Edit Mode is active and combat lockdown is clear. It returns `true` when the dialog is shown for that frame. With the standard list, a matching collapsible group (by `id` or `name`) expands and the other groups collapse. With navigation, the adapter handles group focus. The return value reports whether the dialog opened, even if the group could not be focused. Reopening the selected frame keeps its dialog open and still processes group focus and pending settings changes. Selecting another participating addon frame closes the previous Edit Mode dialog.
 
 The addon owns the navigation UI and state, including active tabs, scroll positions, and any persistence. Implement these methods on the adapter returned by the factory.
 
@@ -156,19 +156,22 @@ Use `dialog:GetNavigationSettings()` for the settings table and count and `dialo
 `EditMode.internal:CreateSettingsView(parent)` creates a renderer with its own pooled rows. Set the parent width before calling `view:Render(settings, selection)`. Pass the current dialog selection if the rows need its frame context. Rendering replaces the previous rows, sizes the parent vertically, and returns a table keyed by each rendered setting definition. Use `view:IsSettingShown(setting)` to check a setting’s visibility for the active layout. Supply the rows for the active page and handle collapsible groups and buttons in the adapter. Call `view:Release()` to return the rows to that view’s pools.
 
 ## Edit Mode manager
+
+The manager eye controls selection overlays across compatible instances. The visibility menu controls the actual frames or values registered below. Hovering over an enabled row highlights its visible, unsuppressed selection overlays. For an example, see [Cross-addon Edit Mode](cross-addon-edit-mode).
+
 - `SetManagerTogglePanelMaxHeight(height)` – clamp panel height before the scrollbar appears.
 - `AddManagerToggle(data)` – registers or replaces a checkbox by `data.id`. If omitted, the ID defaults to `data.name` or `data.label`. `AddManagerCheckbox(data)` is an alias.
 - `AddManagerCategory(data)` – registers or updates a category by `data.id`, which defaults to its label.
-- `RemoveManagerToggle(id)` – removes the registration and hides its existing row immediately. Removing the last toggle also hides the panel immediately.
+- `RemoveManagerToggle(id)` – removes the registration and its in-memory toggle state. The host hides the panel when no participating instance has rows left.
 - `RefreshManagerToggles()` – refreshes the visible panel synchronously, including checkbox values and enabled states. Use it when the panel needs to reflect external state changes immediately.
 
 Registration changes take effect immediately. With the manager visible, automatic panel rebuilds are normally batched until the next frame. With the manager hidden, the panel rebuilds when it opens. The normal Edit Mode entry refresh runs before registered `enter` callbacks.
 
 ### Toggle schema
-Minimal fields:
-- `id` (optional) – unique string. Defaults to `name` or `label`.
+- `id` – unique string within the instance. Defaults to `name` or `label`. LibStub callers share IDs, so prefix both toggle and category IDs with your addon name.
+- `addonName` – optional group label. Defaults to the panel configuration's `addonName`, then the addon that loaded this copy. Set it on each row when sharing a LibStub instance.
 - `label` – visible text. Falls back to `name` or the ID.
-- `frames` or `frame` – a frame, global name (string), or a list of them. A function is also accepted and should return any of the above.
+- `frames` or `frame` – a frame, global name (string), or a list of them. A function can return any of these. Include the frame registered with `AddFrame` for hover highlighting, even when using a custom setter.
 - `category` – string (e.g. `"Enhance QoL"` or a category id) or a table `{ id, label, sort }`. If the string matches an existing category id, its label/sort are reused; otherwise a new category with that label is created. If omitted, the row goes into the default "Other" category.
 
 Optional fields:
@@ -180,7 +183,7 @@ Optional fields:
 - `allowInCombat` – set to `true` to allow toggling while in combat (default is disabled in combat).
 
 ### Notes
-- If you omit `id`, the `label` becomes the internal id (use that same string with `RemoveManagerToggle`).
+- Without a setter the row changes frame visibility directly. A custom setter owns the update. Use `get` and `set` for persistent state.
 - Categories disappear automatically once they have no visible toggles.
 
 ### Category schema
@@ -192,28 +195,34 @@ Optional fields:
 ```lua
 EditMode:AddManagerCheckbox({
   id = "MyAddon_All",
-  label = "My Addon (alles)",
-  category = { id = "EnhanceQoL", label = "Enhance QoL", sort = "label" },
+  addonName = "MyAddon",
+  label = "All unit frames",
+  category = { id = "MyAddon_Units", label = "Unit Frames", sort = "label" },
   frames = { MyFrame, MyOtherFrame },
 })
 ```
 
 ### Configure the manager toggle panel
 
-`ConfigureManagerTogglePanel(options)` opts this LibEQOL instance into a menu-controlled panel with a custom header and bulk actions. Pass an empty table to use the default labels and icon. The menu button appears when the instance has at least one registered manager toggle and opens or closes the panel. Pass `nil` to restore the original automatically shown panel and its default anchors.
+`ConfigureManagerTogglePanel(options)` sets one configuration per instance. Pass `{}` to enable the menu button, search and bulk actions with default labels. Pass `nil` to clear the configuration. An unconfigured instance on its own displays the list automatically. A second LibEQOL instance contributing rows enables the menu on an unconfigured host. Addons using the same public LibStub copy share one instance.
+
+The host controls the shared panel. Register rows with your own instance and set `data.addonName` for grouping. Only configure the panel if your addon owns that configuration.
 
 | Option | Behavior |
 | --- | --- |
+| `addonName` | Default group name for this instance’s rows. A row’s own `addonName` takes precedence. |
 | `title` | Panel header. Defaults to `"Edit Mode frames"`. |
-| `menuTitle` | Menu tooltip title. Falls back to `title`, then `"Frame visibility"`. |
+| `menuTitle` | Menu tooltip title and optional header for multiple addon groups. The tooltip falls back to `title`, then `"Frame visibility"`. |
 | `menuDescription` | Optional second line in the menu tooltip. |
 | `menuIconTexture` | Texture path or file ID. Defaults to the `Gamepad_Ltr_Menu_32` atlas. |
 | `showAll` | Label for the **Show all** button. |
 | `hideAll` | Label for the **Hide all** button. |
-| `getPosition()` | Optional callback returning `{ point = "CENTER", relativePoint = "CENTER", x = 0, y = 0 }` to anchor the panel relative to the Edit Mode manager. A saved position requires `point`. The library defaults `relativePoint` to `point` and offsets to zero. Return `nil` when no saved position exists. |
-| `setPosition(point, relativePoint, x, y)` | Optional callback that enables dragging from the header outside combat. A completed drag passes `"CENTER", "CENTER", x, y`, with offsets measured from the manager's center. Save those values in your addon and return them from `getPosition()` to restore the position in later sessions. |
+| `getPosition()` | Return `{ point = "TOPLEFT", relativePoint = "TOPRIGHT", x = 8, y = 0 }` or `nil` for the default. The first point belongs to the panel and the second to the manager. Custom positions require `point`. Missing `relativePoint` defaults to `point`, and missing offsets default to zero. |
+| `setPosition(point, relativePoint, x, y)` | Enables header dragging outside combat. A completed drag passes `"TOPLEFT", "TOPRIGHT", x, y`. Store all four values and return them from `getPosition()`. Existing center anchors remain valid but can shift as the manager changes height. |
 
-**Show all** and **Hide all** apply the requested value to the instance's current, enabled checkbox rows across all categories, including when the list is collapsed. They respect the same combat and enable rules as the checkboxes, including `allowInCombat`, `isEnabled(layoutName, layoutIndex)`, and `disabled(layoutName, layoutIndex)`. Each eligible toggle uses its normal setter or frame visibility behavior.
+The default panel aligns with the manager's top edge, 8 UI units to its right. Search matches literal text in row labels, category labels and addon names, ignoring case. Esc clears the filter and releases focus. Closing the menu clears the filter too.
+
+**Show all** and **Hide all** apply to enabled rows across all participating instances, even when the list is collapsed. With a filter, only matching rows are affected. With zero matches the menu stays open and both actions are disabled. The actions respect combat restrictions, `isEnabled`, `disabled` and each row's setter.
 
 The instance has one active configuration table. Replacing or clearing that table, hiding the panel during a drag, or releasing the drag in combat cancels the move and restores its starting anchors without calling `setPosition`.
 

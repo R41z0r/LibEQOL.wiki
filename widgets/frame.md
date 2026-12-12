@@ -1,12 +1,12 @@
 # Frame
 
-How to register a movable frame with Edit Mode and control the built-in UI affordances.
+Set `editModeName` before registering the frame. The overlay and overlap chooser use that name. For snapping, selecting frames from another addon and adding a searchable visibility row, see [Cross-addon Edit Mode](cross-addon-edit-mode).
 
 ## Register
 ```lua
 local EditMode = LibStub("LibEQOLEditMode-1.0")
 
--- Optional: label in the Edit Mode list / overlap menu
+-- Optional label for the overlay and overlap chooser
 MyFrame.editModeName = "My Overlay"
 
 EditMode:AddFrame(MyFrame, function(frame, layoutName, point, x, y)

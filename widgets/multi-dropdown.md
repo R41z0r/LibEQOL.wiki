@@ -2,6 +2,7 @@
 
 Checkbox-style dropdown that allows multiple selections and shows a condensed summary underneath.
 
+The summary reads the selection map once per update. If you supply `isSelected`, the summary calls it for each option with a value. Keep that callback inexpensive.
 
 Required fields:
 - `name`

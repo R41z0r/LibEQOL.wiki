@@ -25,6 +25,7 @@ Download: [CurseForge](https://www.curseforge.com/wow/addons/libeqol)
 
 ## Edit Mode
 - [Getting started](getting-started)
+- [Cross-addon Edit Mode](cross-addon-edit-mode)
 - [API](api)
 - [Standalone settings dialog](standalone-settings-dialog)
 - [Manager toggles](api#edit-mode-manager)
