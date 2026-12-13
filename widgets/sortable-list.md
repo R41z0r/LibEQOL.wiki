@@ -1,6 +1,6 @@
 # Sortable List
 
-Use `EditMode.SettingType.SortableList` to let players reorder a fixed set of items. Drag anywhere on a row with the left mouse button. The label follows the cursor, other rows shift, and a gold marker shows the drop position. Release outside the list to cancel.
+Use `EditMode.SettingType.SortableList` to let players reorder a fixed set of items. Drag anywhere on a row with the left mouse button. A translucent copy follows the cursor from the point you grabbed. Drop in the middle of another row to swap the two highlighted entries. Drop near the top or bottom edge to insert at the green line. Release outside the list to cancel.
 
 For the Blizzard Settings panel, see [Settings Mode sortable list](settings-sortable-list).
 
