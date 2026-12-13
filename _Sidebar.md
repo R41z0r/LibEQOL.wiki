@@ -15,6 +15,7 @@
     - [Dropdown + Color](dropdown-color)
     - [Multi Dropdown](multi-dropdown)
     - [Slider](slider)
+    - [Sortable List](sortable-list)
     - [Input](input)
   - Examples
     - [Navigation adapter with categories and search](navigation-adapter-example)

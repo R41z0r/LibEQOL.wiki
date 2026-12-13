@@ -248,6 +248,7 @@ Available via `EditMode.SettingType`:
 - `Dropdown`
 - `SoundDropdown`
 - `MultiDropdown`
+- [`SortableList`](sortable-list)
 - `Slider`
 - `Input`
 - `Color`

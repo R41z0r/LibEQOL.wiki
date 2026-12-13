@@ -40,6 +40,7 @@ Download: [CurseForge](https://www.curseforge.com/wow/addons/libeqol)
   - [Input](input)
   - [Multi Dropdown](multi-dropdown)
   - [Slider](slider)
+  - [Sortable List](sortable-list)
 - Examples
   - [EditModeExamples.lua](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOL/EditModeExamples.lua)
   - [Overlay toggle + drag predicate + collapse-exclusive](https://raw.githubusercontent.com/wiki/R41z0r/LibEQOL/overlay-toggle-example.lua)
